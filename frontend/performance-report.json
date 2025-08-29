@@ -1,0 +1,80 @@
+{
+  "bundleSize": {
+    "totalJs": 622928,
+    "themeJs": 84880,
+    "jsFiles": 22,
+    "totalCss": 239644,
+    "themeCss": 195439,
+    "cssFiles": 16
+  },
+  "buildTime": {
+    "total": 4332
+  },
+  "themeSystemImpact": {
+    "files": 41,
+    "totalSize": 525407,
+    "fileList": [
+      "App.vue",
+      "assets/css/accessibility.css",
+      "assets/css/components/buttons.css",
+      "assets/css/components/cards.css",
+      "assets/css/components/forms.css",
+      "assets/css/components/theme-toggle.css",
+      "assets/css/mobile-theme-optimizations.css",
+      "assets/css/responsive.css",
+      "assets/css/themes/dark.css",
+      "assets/css/themes/high-contrast.css",
+      "assets/css/themes/light.css",
+      "assets/css/themes/variables.css",
+      "components/admin/SecurityDashboard.vue",
+      "components/auth/RegisterForm.vue",
+      "components/common/ErrorBoundary.vue",
+      "components/common/ErrorPage.vue",
+      "components/common/LoadingSpinner.vue",
+      "components/common/NetworkStatus.vue",
+      "components/common/ResponsiveNavigation.vue",
+      "components/common/ThemeToggle.vue",
+      "components/common/Toast.vue",
+      "components/organization/OrganizationDashboard.vue",
+      "components/organization/OrganizationOnboarding.vue",
+      "components/repository/FileTree.vue",
+      "components/repository/RepositoryForm.vue",
+      "components/repository/RepositoryTransfer.vue",
+      "composables/useTheme-lazy.js",
+      "composables/useTheme.js",
+      "examples/ThemeExample.vue",
+      "examples/ThemePersistenceDemo.vue",
+      "main.js",
+      "services/theme-lazy.js",
+      "services/theme.js",
+      "store/modules/theme.js",
+      "utils/bundle-optimizer.js",
+      "utils/contrast-validator.js",
+      "utils/css-optimizer.js",
+      "utils/mobile-theme-utils.js",
+      "utils/performance-optimizer.js",
+      "utils/responsive-theme-tester.js",
+      "utils/tree-shaking.js"
+    ]
+  },
+  "recommendations": [
+    {
+      "type": "architecture",
+      "category": "file-count",
+      "message": "Many theme files (41)",
+      "action": "Consider consolidating theme utilities"
+    },
+    {
+      "type": "budget",
+      "category": "performance",
+      "message": "Theme switching should complete within 16ms (60fps)",
+      "action": "Use CSS custom properties for instant theme updates"
+    },
+    {
+      "type": "budget",
+      "category": "performance",
+      "message": "Theme initialization should complete within 100ms",
+      "action": "Optimize theme detection and localStorage access"
+    }
+  ]
+}

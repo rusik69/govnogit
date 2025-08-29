@@ -1,0 +1,24 @@
+{
+  "name": "govnogit-e2e-tests",
+  "version": "1.0.0",
+  "description": "End-to-end tests for Govnogit application",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "test:report": "playwright show-report",
+    "test:user-management": "playwright test user-management-integration.test.js",
+    "test:comprehensive": "playwright test comprehensive-user-management.test.js",
+    "test:security": "playwright test security-vulnerability-assessment.test.js",
+    "test:admin-dashboard": "playwright test admin-dashboard-functionality.test.js",
+    "install": "playwright install"
+  },
+  "keywords": ["e2e", "integration", "testing", "govnogit"],
+  "author": "Govnogit Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.40.0",
+    "axios": "^1.6.0"
+  }
+}

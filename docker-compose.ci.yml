@@ -1,0 +1,113 @@
+# Docker Compose configuration for CI/CD environments
+# Optimized for automated testing and deployment
+version: '3.8'
+
+services:
+  # PostgreSQL Database for CI
+  db:
+    image: postgres:15-alpine
+    container_name: govnogit-db-ci
+    environment:
+      POSTGRES_DB: govnogit_test
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: test_password_123
+    volumes:
+      - ./backend/database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d govnogit_test"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    networks:
+      - ci-network
+
+  # Backend Application for CI
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      target: production
+    container_name: govnogit-backend-ci
+    environment:
+      - GIN_MODE=test
+      - DB_DRIVER=postgres
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_USER=postgres
+      - DB_PASSWORD=test_password_123
+      - DB_NAME=govnogit_test
+      - DB_SSLMODE=disable
+      - JWT_SECRET=test-jwt-secret-key-for-ci
+      - REPO_BASE_PATH=/app/repositories
+    ports:
+      - "8080:8080"
+    volumes:
+      - ci_app_data:/app/data
+      - ci_repositories:/app/repositories
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    networks:
+      - ci-network
+
+  # Frontend Application for CI
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      target: production
+    container_name: govnogit-frontend-ci
+    environment:
+      - NODE_ENV=test
+      - VUE_APP_API_BASE_URL=http://backend:8080
+    ports:
+      - "3000:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    networks:
+      - ci-network
+
+  # Test runner service
+  test-runner:
+    build:
+      context: ./backend/e2e-tests
+      dockerfile: Dockerfile
+    container_name: govnogit-test-runner
+    environment:
+      - API_BASE_URL=http://backend:8080
+      - FRONTEND_URL=http://frontend:80
+    depends_on:
+      backend:
+        condition: service_healthy
+      frontend:
+        condition: service_healthy
+    networks:
+      - ci-network
+    profiles:
+      - testing
+
+volumes:
+  ci_app_data:
+    driver: local
+  ci_repositories:
+    driver: local
+
+networks:
+  ci-network:
+    driver: bridge

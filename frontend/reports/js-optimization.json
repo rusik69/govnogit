@@ -1,0 +1,1177 @@
+{
+  "timestamp": "2025-08-25T11:03:51.291Z",
+  "stats": {
+    "totalFiles": 93,
+    "lazyLoadedFiles": 7,
+    "bundleSize": 3764258,
+    "chunkSizes": {
+      "app-src_App_vue-4.js": {
+        "size": 45061,
+        "sizeKB": "44.00",
+        "type": "js"
+      },
+      "app-src_assets_css_a.js": {
+        "size": 85236,
+        "sizeKB": "83.24",
+        "type": "js"
+      },
+      "app-src_assets_css_responsive_css-8.js": {
+        "size": 215480,
+        "sizeKB": "210.43",
+        "type": "js"
+      },
+      "app-src_compon.js": {
+        "size": 93331,
+        "sizeKB": "91.14",
+        "type": "js"
+      },
+      "app-src_m.js": {
+        "size": 127563,
+        "sizeKB": "124.57",
+        "type": "js"
+      },
+      "runtime.js": {
+        "size": 12869,
+        "sizeKB": "12.57",
+        "type": "runtime"
+      },
+      "services.js": {
+        "size": 36607,
+        "sizeKB": "35.75",
+        "type": "js"
+      },
+      "src_components_common_ErrorPage_vue.js": {
+        "size": 47528,
+        "sizeKB": "46.41",
+        "type": "js"
+      },
+      "src_components_common_RepositoriesFallback_vue.js": {
+        "size": 25737,
+        "sizeKB": "25.13",
+        "type": "js"
+      },
+      "src_components_debug_RepositoriesTest_vue.js": {
+        "size": 18378,
+        "sizeKB": "17.95",
+        "type": "js"
+      },
+      "src_components_organization_MemberManagement_vue-src_components_organization_OrganizationDash-9de601.js": {
+        "size": 271938,
+        "sizeKB": "265.56",
+        "type": "js"
+      },
+      "src_views_AdminDashboard_vue.js": {
+        "size": 43036,
+        "sizeKB": "42.03",
+        "type": "js"
+      },
+      "src_views_AuditLog_vue.js": {
+        "size": 62905,
+        "sizeKB": "61.43",
+        "type": "js"
+      },
+      "src_views_Dashboard_vue.js": {
+        "size": 22318,
+        "sizeKB": "21.79",
+        "type": "js"
+      },
+      "src_views_InvitationAccept_vue.js": {
+        "size": 142656,
+        "sizeKB": "139.31",
+        "type": "js"
+      },
+      "src_views_Login_vue.js": {
+        "size": 19883,
+        "sizeKB": "19.42",
+        "type": "js"
+      },
+      "src_views_OrganizationOverview_vue.js": {
+        "size": 79645,
+        "sizeKB": "77.78",
+        "type": "js"
+      },
+      "src_views_Organization_vue.js": {
+        "size": 45943,
+        "sizeKB": "44.87",
+        "type": "js"
+      },
+      "src_views_Organizations_vue.js": {
+        "size": 87168,
+        "sizeKB": "85.13",
+        "type": "js"
+      },
+      "src_views_Profile_vue.js": {
+        "size": 155308,
+        "sizeKB": "151.67",
+        "type": "js"
+      },
+      "src_views_Repositories_vue.js": {
+        "size": 161588,
+        "sizeKB": "157.80",
+        "type": "js"
+      },
+      "src_views_Repository_vue.js": {
+        "size": 273323,
+        "sizeKB": "266.92",
+        "type": "js"
+      },
+      "src_views_SystemSettings_vue.js": {
+        "size": 71030,
+        "sizeKB": "69.37",
+        "type": "js"
+      },
+      "src_views_UserManagement_vue.js": {
+        "size": 77297,
+        "sizeKB": "75.49",
+        "type": "js"
+      },
+      "theme-js.js": {
+        "size": 14416,
+        "sizeKB": "14.08",
+        "type": "js"
+      },
+      "theme-styles.js": {
+        "size": 130357,
+        "sizeKB": "127.30",
+        "type": "js"
+      },
+      "vendor-node_modules_axios_lib_a.js": {
+        "size": 107977,
+        "sizeKB": "105.45",
+        "type": "vendor"
+      },
+      "vendor-node_modules_c.js": {
+        "size": 193575,
+        "sizeKB": "189.04",
+        "type": "vendor"
+      },
+      "vendor-node_modules_lodash_lodash_js-90dc78b7.js": {
+        "size": 563098,
+        "sizeKB": "549.90",
+        "type": "vendor"
+      },
+      "vendor-node_modules_vue_runtime-core_dist_runtime-core_esm-bundler_js-d2dddf29.js": {
+        "size": 293789,
+        "sizeKB": "286.90",
+        "type": "vendor"
+      },
+      "vue.js": {
+        "size": 229449,
+        "sizeKB": "224.07",
+        "type": "js"
+      },
+      "sw.js": {
+        "size": 9769,
+        "sizeKB": "9.54",
+        "type": "js"
+      }
+    },
+    "unusedExports": [
+      {
+        "file": "composables/useApiRequest.js",
+        "export": "useApiRequest",
+        "type": "named"
+      },
+      {
+        "file": "composables/useApiRequest.js",
+        "export": "useApiGet",
+        "type": "named"
+      },
+      {
+        "file": "composables/useApiRequest.js",
+        "export": "useApiPost",
+        "type": "named"
+      },
+      {
+        "file": "composables/useApiRequest.js",
+        "export": "useApiPut",
+        "type": "named"
+      },
+      {
+        "file": "composables/useApiRequest.js",
+        "export": "useApiDelete",
+        "type": "named"
+      },
+      {
+        "file": "composables/useLoading.js",
+        "export": "useLoading",
+        "type": "named"
+      },
+      {
+        "file": "composables/useLoading.js",
+        "export": "useGlobalLoading",
+        "type": "named"
+      },
+      {
+        "file": "composables/useLoading.js",
+        "export": "createLoadingState",
+        "type": "named"
+      },
+      {
+        "file": "composables/useTheme-lazy.js",
+        "export": "useThemeLazy",
+        "type": "named"
+      },
+      {
+        "file": "composables/useTheme-lazy.js",
+        "export": "useThemeLight",
+        "type": "named"
+      },
+      {
+        "file": "composables/useTheme.js",
+        "export": "useGlobalTheme",
+        "type": "named"
+      },
+      {
+        "file": "composables/useTheme.js",
+        "export": "useThemeState",
+        "type": "named"
+      },
+      {
+        "file": "composables/useTheme.js",
+        "export": "useThemeToggle",
+        "type": "named"
+      },
+      {
+        "file": "router/lazy-routes.js",
+        "export": "lazyRoutes",
+        "type": "named"
+      },
+      {
+        "file": "router/lazy-routes.js",
+        "export": "RoutePreloader",
+        "type": "named"
+      },
+      {
+        "file": "router/lazy-routes.js",
+        "export": "RouteSplittingManager",
+        "type": "named"
+      },
+      {
+        "file": "router/lazy-routes.js",
+        "export": "routePreloader",
+        "type": "named"
+      },
+      {
+        "file": "router/lazy-routes.js",
+        "export": "routeSplittingManager",
+        "type": "named"
+      },
+      {
+        "file": "router/lazy-routes.js",
+        "export": "createLazyRoute",
+        "type": "named"
+      },
+      {
+        "file": "services/api.js",
+        "export": "clearRequestQueue",
+        "type": "named"
+      },
+      {
+        "file": "services/api.js",
+        "export": "createApiWithRetry",
+        "type": "named"
+      },
+      {
+        "file": "services/api.js",
+        "export": "canRetryRequest",
+        "type": "named"
+      },
+      {
+        "file": "services/api.js",
+        "export": "retryApiRequest",
+        "type": "named"
+      },
+      {
+        "file": "services/api.js",
+        "export": "startNetworkMonitoring",
+        "type": "named"
+      },
+      {
+        "file": "services/theme-lazy.js",
+        "export": "LazyThemeService",
+        "type": "named"
+      },
+      {
+        "file": "services/theme-lazy.js",
+        "export": "themeServiceLoader",
+        "type": "named"
+      },
+      {
+        "file": "services/theme.js",
+        "export": "ThemeService",
+        "type": "named"
+      },
+      {
+        "file": "utils/accessibility.js",
+        "export": "FocusManager",
+        "type": "named"
+      },
+      {
+        "file": "utils/accessibility.js",
+        "export": "LiveRegionManager",
+        "type": "named"
+      },
+      {
+        "file": "utils/accessibility.js",
+        "export": "KeyboardNavigation",
+        "type": "named"
+      },
+      {
+        "file": "utils/accessibility.js",
+        "export": "ColorContrast",
+        "type": "named"
+      },
+      {
+        "file": "utils/accessibility.js",
+        "export": "ScreenReaderUtils",
+        "type": "named"
+      },
+      {
+        "file": "utils/accessibility.js",
+        "export": "MobileAccessibility",
+        "type": "named"
+      },
+      {
+        "file": "utils/accessibility.js",
+        "export": "PWAUtils",
+        "type": "named"
+      },
+      {
+        "file": "utils/bundle-optimizer.js",
+        "export": "DynamicImporter",
+        "type": "named"
+      },
+      {
+        "file": "utils/bundle-optimizer.js",
+        "export": "ThemeModuleSplitter",
+        "type": "named"
+      },
+      {
+        "file": "utils/bundle-optimizer.js",
+        "export": "ComponentLazyLoader",
+        "type": "named"
+      },
+      {
+        "file": "utils/bundle-optimizer.js",
+        "export": "BundleAnalyzer",
+        "type": "named"
+      },
+      {
+        "file": "utils/bundle-optimizer.js",
+        "export": "TreeShakingOptimizer",
+        "type": "named"
+      },
+      {
+        "file": "utils/bundle-optimizer.js",
+        "export": "LazyLoadingMonitor",
+        "type": "named"
+      },
+      {
+        "file": "utils/bundle-optimizer.js",
+        "export": "dynamicImporter",
+        "type": "named"
+      },
+      {
+        "file": "utils/bundle-optimizer.js",
+        "export": "themeModuleSplitter",
+        "type": "named"
+      },
+      {
+        "file": "utils/bundle-optimizer.js",
+        "export": "bundleAnalyzer",
+        "type": "named"
+      },
+      {
+        "file": "utils/bundle-optimizer.js",
+        "export": "lazyLoadingMonitor",
+        "type": "named"
+      },
+      {
+        "file": "utils/contrast-validator.js",
+        "export": "hexToRgb",
+        "type": "named"
+      },
+      {
+        "file": "utils/contrast-validator.js",
+        "export": "getLuminance",
+        "type": "named"
+      },
+      {
+        "file": "utils/contrast-validator.js",
+        "export": "getContrastRatio",
+        "type": "named"
+      },
+      {
+        "file": "utils/contrast-validator.js",
+        "export": "meetsWCAGStandard",
+        "type": "named"
+      },
+      {
+        "file": "utils/contrast-validator.js",
+        "export": "getCSSCustomProperty",
+        "type": "named"
+      },
+      {
+        "file": "utils/contrast-validator.js",
+        "export": "cssColorToHex",
+        "type": "named"
+      },
+      {
+        "file": "utils/contrast-validator.js",
+        "export": "validateThemeContrast",
+        "type": "named"
+      },
+      {
+        "file": "utils/contrast-validator.js",
+        "export": "generateContrastReport",
+        "type": "named"
+      },
+      {
+        "file": "utils/contrast-validator.js",
+        "export": "logContrastReport",
+        "type": "named"
+      },
+      {
+        "file": "utils/contrast-validator.js",
+        "export": "generateHighContrastCSS",
+        "type": "named"
+      },
+      {
+        "file": "utils/css-optimizer.js",
+        "export": "CSSOptimizer",
+        "type": "named"
+      },
+      {
+        "file": "utils/css-optimizer.js",
+        "export": "ThemeCSSOptimizer",
+        "type": "named"
+      },
+      {
+        "file": "utils/css-optimizer.js",
+        "export": "CSSPerformanceMonitor",
+        "type": "named"
+      },
+      {
+        "file": "utils/css-optimizer.js",
+        "export": "cssOptimizer",
+        "type": "named"
+      },
+      {
+        "file": "utils/css-optimizer.js",
+        "export": "themeCSSOptimizer",
+        "type": "named"
+      },
+      {
+        "file": "utils/css-optimizer.js",
+        "export": "cssPerformanceMonitor",
+        "type": "named"
+      },
+      {
+        "file": "utils/errorHandler.js",
+        "export": "PERMISSION_MESSAGES",
+        "type": "named"
+      },
+      {
+        "file": "utils/errorHandler.js",
+        "export": "USER_FRIENDLY_MESSAGES",
+        "type": "named"
+      },
+      {
+        "file": "utils/errorHandler.js",
+        "export": "formatValidationErrors",
+        "type": "named"
+      },
+      {
+        "file": "utils/errorHandler.js",
+        "export": "shouldRedirectOnError",
+        "type": "named"
+      },
+      {
+        "file": "utils/errorHandler.js",
+        "export": "getRetryConfig",
+        "type": "named"
+      },
+      {
+        "file": "utils/errorHandler.js",
+        "export": "logError",
+        "type": "named"
+      },
+      {
+        "file": "utils/errorHandler.js",
+        "export": "createErrorHandler",
+        "type": "named"
+      },
+      {
+        "file": "utils/formValidation.js",
+        "export": "VALIDATION_RULES",
+        "type": "named"
+      },
+      {
+        "file": "utils/formValidation.js",
+        "export": "VALIDATION_PATTERNS",
+        "type": "named"
+      },
+      {
+        "file": "utils/formValidation.js",
+        "export": "VALIDATION_MESSAGES",
+        "type": "named"
+      },
+      {
+        "file": "utils/formValidation.js",
+        "export": "VALIDATION_RULE_SETS",
+        "type": "named"
+      },
+      {
+        "file": "utils/formValidation.js",
+        "export": "validatePasswordStrength",
+        "type": "named"
+      },
+      {
+        "file": "utils/formValidation.js",
+        "export": "validateUsername",
+        "type": "named"
+      },
+      {
+        "file": "utils/formValidation.js",
+        "export": "validateOrganizationName",
+        "type": "named"
+      },
+      {
+        "file": "utils/formValidation.js",
+        "export": "validateUserRegistration",
+        "type": "named"
+      },
+      {
+        "file": "utils/formValidation.js",
+        "export": "validateUserProfile",
+        "type": "named"
+      },
+      {
+        "file": "utils/formValidation.js",
+        "export": "validateOrganizationCreate",
+        "type": "named"
+      },
+      {
+        "file": "utils/formValidation.js",
+        "export": "validateRepositoryCreate",
+        "type": "named"
+      },
+      {
+        "file": "utils/formValidation.js",
+        "export": "validateOrganizationInvitation",
+        "type": "named"
+      },
+      {
+        "file": "utils/mobile-theme-utils.js",
+        "export": "isMobileDevice",
+        "type": "named"
+      },
+      {
+        "file": "utils/mobile-theme-utils.js",
+        "export": "isTabletDevice",
+        "type": "named"
+      },
+      {
+        "file": "utils/mobile-theme-utils.js",
+        "export": "getDeviceType",
+        "type": "named"
+      },
+      {
+        "file": "utils/mobile-theme-utils.js",
+        "export": "supportsSystemThemeDetection",
+        "type": "named"
+      },
+      {
+        "file": "utils/mobile-theme-utils.js",
+        "export": "getSystemThemePreference",
+        "type": "named"
+      },
+      {
+        "file": "utils/mobile-theme-utils.js",
+        "export": "watchSystemThemeChanges",
+        "type": "named"
+      },
+      {
+        "file": "utils/mobile-theme-utils.js",
+        "export": "supportsLocalStorage",
+        "type": "named"
+      },
+      {
+        "file": "utils/mobile-theme-utils.js",
+        "export": "getThemeFromStorage",
+        "type": "named"
+      },
+      {
+        "file": "utils/mobile-theme-utils.js",
+        "export": "setThemeInStorage",
+        "type": "named"
+      },
+      {
+        "file": "utils/mobile-theme-utils.js",
+        "export": "optimizeThemeToggleForMobile",
+        "type": "named"
+      },
+      {
+        "file": "utils/mobile-theme-utils.js",
+        "export": "animateThemeChangeOnMobile",
+        "type": "named"
+      },
+      {
+        "file": "utils/mobile-theme-utils.js",
+        "export": "provideHapticFeedback",
+        "type": "named"
+      },
+      {
+        "file": "utils/mobile-theme-utils.js",
+        "export": "isLandscapeOrientation",
+        "type": "named"
+      },
+      {
+        "file": "utils/mobile-theme-utils.js",
+        "export": "watchOrientationChanges",
+        "type": "named"
+      },
+      {
+        "file": "utils/mobile-theme-utils.js",
+        "export": "isPWAMode",
+        "type": "named"
+      },
+      {
+        "file": "utils/mobile-theme-utils.js",
+        "export": "updatePWAThemeColor",
+        "type": "named"
+      },
+      {
+        "file": "utils/mobile-theme-utils.js",
+        "export": "isOnline",
+        "type": "named"
+      },
+      {
+        "file": "utils/mobile-theme-utils.js",
+        "export": "watchNetworkChanges",
+        "type": "named"
+      },
+      {
+        "file": "utils/mobile-theme-utils.js",
+        "export": "debounceThemeChange",
+        "type": "named"
+      },
+      {
+        "file": "utils/mobile-theme-utils.js",
+        "export": "getMobileThemeConfig",
+        "type": "named"
+      },
+      {
+        "file": "utils/mobile-theme-utils.js",
+        "export": "initializeMobileThemeOptimizations",
+        "type": "named"
+      },
+      {
+        "file": "utils/performance-optimizer.js",
+        "export": "performanceOptimizer",
+        "type": "named"
+      },
+      {
+        "file": "utils/performance-optimizer.js",
+        "export": "PerformanceOptimizer",
+        "type": "named"
+      },
+      {
+        "file": "utils/performance-optimizer.js",
+        "export": "ThemePerformanceUtils",
+        "type": "named"
+      },
+      {
+        "file": "utils/responsive-theme-tester.js",
+        "export": "testThemeContrast",
+        "type": "named"
+      },
+      {
+        "file": "utils/responsive-theme-tester.js",
+        "export": "testResponsiveBehavior",
+        "type": "named"
+      },
+      {
+        "file": "utils/responsive-theme-tester.js",
+        "export": "testThemeToggleAccessibility",
+        "type": "named"
+      },
+      {
+        "file": "utils/responsive-theme-tester.js",
+        "export": "runComprehensiveThemeTests",
+        "type": "named"
+      },
+      {
+        "file": "utils/responsive-theme-tester.js",
+        "export": "generateTestReport",
+        "type": "named"
+      },
+      {
+        "file": "utils/responsive-theme-tester.js",
+        "export": "createVisualTestGrid",
+        "type": "named"
+      },
+      {
+        "file": "utils/screen-reader.js",
+        "export": "announceToScreenReader",
+        "type": "named"
+      },
+      {
+        "file": "utils/screen-reader.js",
+        "export": "announceLoadingState",
+        "type": "named"
+      },
+      {
+        "file": "utils/screen-reader.js",
+        "export": "announceError",
+        "type": "named"
+      },
+      {
+        "file": "utils/screen-reader.js",
+        "export": "announceSuccess",
+        "type": "named"
+      },
+      {
+        "file": "utils/screen-reader.js",
+        "export": "handleKeyboardNavigation",
+        "type": "named"
+      },
+      {
+        "file": "utils/screen-reader.js",
+        "export": "enhanceWithARIA",
+        "type": "named"
+      },
+      {
+        "file": "utils/screen-reader.js",
+        "export": "createFocusTrap",
+        "type": "named"
+      },
+      {
+        "file": "utils/screen-reader.js",
+        "export": "setupDropdownKeyboard",
+        "type": "named"
+      },
+      {
+        "file": "utils/screen-reader.js",
+        "export": "addSkipLinks",
+        "type": "named"
+      },
+      {
+        "file": "utils/tree-shaking.js",
+        "export": "TreeShakableModule",
+        "type": "named"
+      },
+      {
+        "file": "utils/tree-shaking.js",
+        "export": "createTreeShakableThemeUtils",
+        "type": "named"
+      },
+      {
+        "file": "utils/tree-shaking.js",
+        "export": "createTreeShakableComponentUtils",
+        "type": "named"
+      },
+      {
+        "file": "utils/tree-shaking.js",
+        "export": "createTreeShakableBundleUtils",
+        "type": "named"
+      },
+      {
+        "file": "utils/tree-shaking.js",
+        "export": "TreeShakingAnalyzer",
+        "type": "named"
+      },
+      {
+        "file": "utils/tree-shaking.js",
+        "export": "themeUtils",
+        "type": "named"
+      },
+      {
+        "file": "utils/tree-shaking.js",
+        "export": "componentUtils",
+        "type": "named"
+      },
+      {
+        "file": "utils/tree-shaking.js",
+        "export": "bundleUtils",
+        "type": "named"
+      },
+      {
+        "file": "utils/tree-shaking.js",
+        "export": "treeShakingAnalyzer",
+        "type": "named"
+      },
+      {
+        "file": "utils/validation.js",
+        "export": "createChangePasswordValidator",
+        "type": "named"
+      },
+      {
+        "file": "utils/validation.js",
+        "export": "createUserProfileValidator",
+        "type": "named"
+      },
+      {
+        "file": "utils/validation.js",
+        "export": "createAccountSettingsValidator",
+        "type": "named"
+      }
+    ],
+    "optimizationOpportunities": [
+      {
+        "type": "tree-shaking",
+        "file": "router/complex.js",
+        "suggestion": "Consider using named exports for better tree shaking"
+      },
+      {
+        "type": "tree-shaking",
+        "file": "router/index.js",
+        "suggestion": "Consider using named exports for better tree shaking"
+      },
+      {
+        "type": "tree-shaking",
+        "file": "services/admin.js",
+        "suggestion": "Consider using named exports for better tree shaking"
+      },
+      {
+        "type": "tree-shaking",
+        "file": "services/auth.js",
+        "suggestion": "Consider using named exports for better tree shaking"
+      },
+      {
+        "type": "tree-shaking",
+        "file": "services/errorHandler.js",
+        "suggestion": "Consider using named exports for better tree shaking"
+      },
+      {
+        "type": "tree-shaking",
+        "file": "services/organization.js",
+        "suggestion": "Consider using named exports for better tree shaking"
+      },
+      {
+        "type": "tree-shaking",
+        "file": "services/repository.js",
+        "suggestion": "Consider using named exports for better tree shaking"
+      },
+      {
+        "type": "tree-shaking",
+        "file": "services/routerErrorHandler.js",
+        "suggestion": "Consider using named exports for better tree shaking"
+      },
+      {
+        "type": "tree-shaking",
+        "file": "services/theme.js",
+        "suggestion": "Consider using named exports for better tree shaking"
+      },
+      {
+        "type": "tree-shaking",
+        "file": "store/complex.js",
+        "suggestion": "Consider using named exports for better tree shaking"
+      },
+      {
+        "type": "tree-shaking",
+        "file": "store/index.js",
+        "suggestion": "Consider using named exports for better tree shaking"
+      },
+      {
+        "type": "tree-shaking",
+        "file": "store/modules/theme.js",
+        "suggestion": "Consider using named exports for better tree shaking"
+      },
+      {
+        "type": "tree-shaking",
+        "file": "utils/api-test.js",
+        "suggestion": "Consider using named exports for better tree shaking"
+      },
+      {
+        "type": "unused-dependencies",
+        "dependencies": [
+          "@babel/core",
+          "@babel/preset-env",
+          "@vue/cli-service",
+          "@vue/test-utils",
+          "@vue/vue3-jest",
+          "babel-jest",
+          "eslint",
+          "eslint-plugin-vue",
+          "@vue/eslint-config-standard",
+          "jest",
+          "jest-environment-jsdom",
+          "vue-template-compiler",
+          "@fullhuman/postcss-purgecss",
+          "autoprefixer",
+          "postcss-custom-properties",
+          "postcss-combine-media-query",
+          "cssnano",
+          "webpack-bundle-analyzer"
+        ],
+        "suggestion": "Remove unused dependencies to reduce bundle size"
+      }
+    ],
+    "fileSizes": [
+      {
+        "file": "views/Repositories.vue",
+        "size": 35292,
+        "sizeKB": "34.46"
+      },
+      {
+        "file": "components/user/UserSettings.vue",
+        "size": 29806,
+        "sizeKB": "29.11"
+      },
+      {
+        "file": "views/OrganizationOverview.vue",
+        "size": 27522,
+        "sizeKB": "26.88"
+      },
+      {
+        "file": "views/SystemSettings.vue",
+        "size": 27514,
+        "sizeKB": "26.87"
+      },
+      {
+        "file": "views/UserManagement.vue",
+        "size": 26770,
+        "sizeKB": "26.14"
+      },
+      {
+        "file": "components/repository/RepositoryForm.vue",
+        "size": 25226,
+        "sizeKB": "24.63"
+      },
+      {
+        "file": "components/organization/OrganizationRepositories.vue",
+        "size": 24496,
+        "sizeKB": "23.92"
+      },
+      {
+        "file": "components/organization/MemberManagement.vue",
+        "size": 24195,
+        "sizeKB": "23.63"
+      },
+      {
+        "file": "views/Organizations.vue",
+        "size": 22056,
+        "sizeKB": "21.54"
+      },
+      {
+        "file": "components/repository/FileViewer.vue",
+        "size": 20971,
+        "sizeKB": "20.48"
+      },
+      {
+        "file": "views/AuditLog.vue",
+        "size": 20630,
+        "sizeKB": "20.15"
+      },
+      {
+        "file": "components/user/UserProfile.vue",
+        "size": 20520,
+        "sizeKB": "20.04"
+      },
+      {
+        "file": "store/complex.js",
+        "size": 20314,
+        "sizeKB": "19.84"
+      },
+      {
+        "file": "views/InvitationAccept.vue",
+        "size": 20215,
+        "sizeKB": "19.74"
+      },
+      {
+        "file": "utils/accessibility.js",
+        "size": 20016,
+        "sizeKB": "19.55"
+      },
+      {
+        "file": "components/common/ErrorPage.vue",
+        "size": 19944,
+        "sizeKB": "19.48"
+      },
+      {
+        "file": "views/Organization.vue",
+        "size": 19374,
+        "sizeKB": "18.92"
+      },
+      {
+        "file": "components/admin/SecurityDashboard.vue",
+        "size": 18311,
+        "sizeKB": "17.88"
+      },
+      {
+        "file": "components/common/ErrorBoundary.vue",
+        "size": 18159,
+        "sizeKB": "17.73"
+      },
+      {
+        "file": "components/common/ResponsiveNavigation.vue",
+        "size": 17859,
+        "sizeKB": "17.44"
+      }
+    ],
+    "lazyLoadingPatterns": [
+      {
+        "file": "router/complex.js",
+        "imports": 12
+      },
+      {
+        "file": "router/index.js",
+        "imports": 18
+      },
+      {
+        "file": "router/lazy-routes.js",
+        "imports": 15,
+        "webpackComments": 13
+      },
+      {
+        "file": "services/routerErrorHandler.js",
+        "imports": 1
+      },
+      {
+        "file": "services/theme-lazy.js",
+        "imports": 1,
+        "webpackComments": 1
+      },
+      {
+        "file": "store/complex.js",
+        "imports": 4
+      },
+      {
+        "file": "utils/bundle-optimizer.js",
+        "imports": 16,
+        "webpackComments": 5
+      }
+    ]
+  },
+  "recommendations": [
+    {
+      "type": "performance",
+      "priority": "high",
+      "title": "Implement More Lazy Loading",
+      "description": "Only 7.5% of files use lazy loading",
+      "action": "Consider implementing lazy loading for route components and large modules"
+    },
+    {
+      "type": "performance",
+      "priority": "high",
+      "title": "Large Bundle Size",
+      "description": "Total bundle size is 3.59MB",
+      "action": "Implement code splitting and remove unused dependencies"
+    },
+    {
+      "type": "cleanup",
+      "priority": "medium",
+      "title": "Unused Exports",
+      "description": "130 unused exports found",
+      "action": "Remove unused exports to improve tree shaking"
+    },
+    {
+      "type": "optimization",
+      "priority": "medium",
+      "title": "Consider using named exports for better tree shaking",
+      "description": "router/complex.js: Consider using named exports for better tree shaking",
+      "action": "Consider using named exports for better tree shaking"
+    },
+    {
+      "type": "optimization",
+      "priority": "medium",
+      "title": "Consider using named exports for better tree shaking",
+      "description": "router/index.js: Consider using named exports for better tree shaking",
+      "action": "Consider using named exports for better tree shaking"
+    },
+    {
+      "type": "optimization",
+      "priority": "medium",
+      "title": "Consider using named exports for better tree shaking",
+      "description": "services/admin.js: Consider using named exports for better tree shaking",
+      "action": "Consider using named exports for better tree shaking"
+    },
+    {
+      "type": "optimization",
+      "priority": "medium",
+      "title": "Consider using named exports for better tree shaking",
+      "description": "services/auth.js: Consider using named exports for better tree shaking",
+      "action": "Consider using named exports for better tree shaking"
+    },
+    {
+      "type": "optimization",
+      "priority": "medium",
+      "title": "Consider using named exports for better tree shaking",
+      "description": "services/errorHandler.js: Consider using named exports for better tree shaking",
+      "action": "Consider using named exports for better tree shaking"
+    },
+    {
+      "type": "optimization",
+      "priority": "medium",
+      "title": "Consider using named exports for better tree shaking",
+      "description": "services/organization.js: Consider using named exports for better tree shaking",
+      "action": "Consider using named exports for better tree shaking"
+    },
+    {
+      "type": "optimization",
+      "priority": "medium",
+      "title": "Consider using named exports for better tree shaking",
+      "description": "services/repository.js: Consider using named exports for better tree shaking",
+      "action": "Consider using named exports for better tree shaking"
+    },
+    {
+      "type": "optimization",
+      "priority": "medium",
+      "title": "Consider using named exports for better tree shaking",
+      "description": "services/routerErrorHandler.js: Consider using named exports for better tree shaking",
+      "action": "Consider using named exports for better tree shaking"
+    },
+    {
+      "type": "optimization",
+      "priority": "medium",
+      "title": "Consider using named exports for better tree shaking",
+      "description": "services/theme.js: Consider using named exports for better tree shaking",
+      "action": "Consider using named exports for better tree shaking"
+    },
+    {
+      "type": "optimization",
+      "priority": "medium",
+      "title": "Consider using named exports for better tree shaking",
+      "description": "store/complex.js: Consider using named exports for better tree shaking",
+      "action": "Consider using named exports for better tree shaking"
+    },
+    {
+      "type": "optimization",
+      "priority": "medium",
+      "title": "Consider using named exports for better tree shaking",
+      "description": "store/index.js: Consider using named exports for better tree shaking",
+      "action": "Consider using named exports for better tree shaking"
+    },
+    {
+      "type": "optimization",
+      "priority": "medium",
+      "title": "Consider using named exports for better tree shaking",
+      "description": "store/modules/theme.js: Consider using named exports for better tree shaking",
+      "action": "Consider using named exports for better tree shaking"
+    },
+    {
+      "type": "optimization",
+      "priority": "medium",
+      "title": "Consider using named exports for better tree shaking",
+      "description": "utils/api-test.js: Consider using named exports for better tree shaking",
+      "action": "Consider using named exports for better tree shaking"
+    },
+    {
+      "type": "optimization",
+      "priority": "medium",
+      "title": "Remove unused dependencies to reduce bundle size",
+      "description": "undefined: Remove unused dependencies to reduce bundle size",
+      "action": "Remove unused dependencies to reduce bundle size"
+    }
+  ],
+  "summary": {
+    "totalFiles": 93,
+    "lazyLoadedFiles": 7,
+    "lazyLoadingRatio": "7.5",
+    "bundleSizeMB": "3.59",
+    "unusedExports": 130,
+    "optimizationOpportunities": 14
+  }
+}

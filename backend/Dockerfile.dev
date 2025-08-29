@@ -1,0 +1,40 @@
+# Development Dockerfile for Govnogit backend
+FROM golang:1.23-alpine
+
+# Install development dependencies
+RUN apk add --no-cache git ca-certificates tzdata make curl wget
+
+# Set working directory
+WORKDIR /app
+
+# Copy go mod and sum files first for better caching
+COPY go.mod go.sum ./
+
+# Download dependencies
+RUN go mod download && go mod verify
+
+# Copy source code
+COPY . .
+
+# Create directories for repositories and data
+RUN mkdir -p /app/data /app/repositories
+
+# Expose port
+EXPOSE 8080
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+    CMD wget --no-verbose --tries=1 --spider http://localhost:8080/health || exit 1
+
+# Default environment variables for development
+ENV GIN_MODE=debug
+ENV DB_DRIVER=postgres
+ENV DB_HOST=db
+ENV DB_PORT=5432
+ENV DB_USER=postgres
+ENV DB_PASSWORD=password
+ENV DB_NAME=govnogit_dev
+ENV DB_SSLMODE=disable
+
+# Run the application using go run for development
+CMD ["go", "run", "."]

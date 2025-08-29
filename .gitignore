@@ -1,0 +1,161 @@
+# Binaries and build artifacts
+backend/gitlab-clone
+backend/build/
+backend/server
+frontend/dist/
+frontend/coverage/
+
+# Dependencies
+node_modules/
+**/node_modules/
+frontend/node_modules/
+backend/static/js/node_modules/
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+backend/data/
+
+.kiro/
+
+# Logs
+*.log
+logs/
+
+# Test output and coverage
+coverage.out
+coverage.html
+test-report.json
+golint-report.out
+govet-report.out
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp
+
+# Environment files
+.env
+.env.local
+.env.*.local
+.env.development
+.env.test
+.env.production
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+
+# Docker volumes and data
+volumes/
+data/
+
+# Git repositories (for the Git hosting service)
+repositories/*
+!repositories/.gitkeep
+
+# Test repositories created during testing
+test_repositories_*/
+backend/internal/handlers/test_repositories_*/
+
+# Air configuration (Go hot reload)
+.air.toml
+tmp/
+
+# Go module cache and vendor
+vendor/
+
+# npm debug log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory used by tools like istanbul
+coverage/
+.nyc_output
+
+# Dependency directories
+jspm_packages/
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# Output of 'npm pack'
+*.tgz
+
+# Yarn Integrity file
+.yarn-integrity
+
+# dotenv environment variables file
+.env.test
+
+# parcel-bundler cache (https://parceljs.org/)
+.cache
+.parcel-cache
+
+# next.js build output
+.next
+
+# nuxt.js build output
+.nuxt
+
+# rollup.js default build output
+dist/
+
+# Uncomment the public line in if your project uses Gatsby
+# https://nextjs.org/docs/api-reference/next.config.js/disabling-etag-generation
+# public
+
+# Storybook build outputs
+.out
+.storybook-out
+
+# Temporary folders
+.tmp/
+
+# Editor backup files
+*~
+
+# JetBrains IDEs
+*.iml
+*.iws
+*.ipr
+out/
+
+# MacOS
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msm
+*.msp
+*.lnk

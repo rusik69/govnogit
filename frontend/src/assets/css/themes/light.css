@@ -1,0 +1,301 @@
+/**
+ * Light Theme
+ * 
+ * This file defines the light theme color overrides for the Govnogit application.
+ * It extends the base variables.css with light-specific color values.
+ */
+
+/* Light theme is the default, so most values are already defined in variables.css */
+/* This file serves as an explicit declaration and provides overrides if needed */
+
+[data-theme="light"],
+:root {
+  /* ===== LIGHT THEME COLOR OVERRIDES ===== */
+  
+  /* Background Colors */
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #f8fafc;
+  --color-bg-tertiary: #f1f5f9;
+  --color-bg-quaternary: #e2e8f0;
+  
+  /* Text Colors */
+  --color-text-primary: #1e293b;
+  --color-text-secondary: #64748b;
+  --color-text-muted: #94a3b8;
+  --color-text-inverse: #ffffff;
+  --color-text-disabled: #cbd5e1;
+  
+  /* Border Colors */
+  --color-border-light: #e2e8f0;
+  --color-border-medium: #cbd5e1;
+  --color-border-strong: #94a3b8;
+  
+  /* Component-specific Light Theme Colors */
+  
+  /* Navigation Light Theme */
+  --nav-bg: #ffffff;
+  --nav-border: #e2e8f0;
+  --nav-text: #1e293b;
+  --nav-text-muted: #64748b;
+  --nav-link-hover-bg: #f1f5f9;
+  --nav-link-active-bg: #dbeafe;
+  --nav-link-active-text: #2563eb;
+  
+  /* Cards Light Theme */
+  --card-bg: #ffffff;
+  --card-border: #e2e8f0;
+  --card-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --card-shadow-hover: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  
+  /* Forms Light Theme */
+  --input-bg: #ffffff;
+  --input-border: #cbd5e1;
+  --input-border-focus: #3b82f6;
+  --input-text: #1e293b;
+  --input-placeholder: #94a3b8;
+  --input-disabled-bg: #f1f5f9;
+  --input-disabled-text: #cbd5e1;
+  
+  /* Tables Light Theme */
+  --table-bg: #ffffff;
+  --table-border: #e2e8f0;
+  --table-header-bg: #f8fafc;
+  --table-header-text: #1e293b;
+  --table-row-hover-bg: #f8fafc;
+  --table-stripe-bg: #f8fafc;
+  
+  /* Modals Light Theme */
+  --modal-bg: #ffffff;
+  --modal-border: #e2e8f0;
+  --modal-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --modal-overlay-bg: rgb(0 0 0 / 0.5);
+  
+  /* Code/Syntax Light Theme */
+  --code-bg: #f1f5f9;
+  --code-text: #1e293b;
+  --code-border: #e2e8f0;
+  --syntax-comment: #6b7280;
+  --syntax-keyword: #7c3aed;
+  --syntax-string: #059669;
+  --syntax-number: #dc2626;
+  --syntax-function: #2563eb;
+  
+  /* Repository-specific Light Theme */
+  --repo-card-bg: #ffffff;
+  --repo-card-border: #e2e8f0;
+  --repo-card-hover-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  --repo-meta-text: #64748b;
+  --repo-language-bg: #f1f5f9;
+  --repo-language-text: #64748b;
+  
+  /* File Browser Light Theme */
+  --file-item-bg: transparent;
+  --file-item-hover-bg: #f8fafc;
+  --file-item-border: #e2e8f0;
+  --file-icon-color: #64748b;
+  --file-name-color: #1e293b;
+  --file-meta-color: #94a3b8;
+  
+  /* Diff Viewer Light Theme */
+  --diff-added-bg: #dcfce7;
+  --diff-added-border: #16a34a;
+  --diff-removed-bg: #fee2e2;
+  --diff-removed-border: #dc2626;
+  --diff-line-number-bg: #f8fafc;
+  --diff-line-number-text: #64748b;
+  --diff-line-number-border: #e2e8f0;
+  
+  /* Commit History Light Theme */
+  --commit-item-bg: #ffffff;
+  --commit-item-border: #e2e8f0;
+  --commit-item-hover-bg: #f8fafc;
+  --commit-hash-bg: #f1f5f9;
+  --commit-hash-text: #64748b;
+  --commit-message-text: #1e293b;
+  --commit-meta-text: #94a3b8;
+  
+  /* Status Indicators Light Theme */
+  --status-online-color: #10b981;
+  --status-offline-color: #6b7280;
+  --status-busy-color: #f59e0b;
+  --status-away-color: #8b5cf6;
+  
+  /* Badge Colors Light Theme */
+  --badge-primary-bg: #dbeafe;
+  --badge-primary-text: #1e40af;
+  --badge-secondary-bg: #f1f5f9;
+  --badge-secondary-text: #64748b;
+  --badge-success-bg: #d1fae5;
+  --badge-success-text: #047857;
+  --badge-warning-bg: #fef3c7;
+  --badge-warning-text: #b45309;
+  --badge-error-bg: #fee2e2;
+  --badge-error-text: #b91c1c;
+  
+  /* Loading States Light Theme */
+  --loading-bg: rgba(255, 255, 255, 0.8);
+  --loading-spinner-color: #3b82f6;
+  --loading-text-color: #64748b;
+  
+  /* Tooltip Light Theme */
+  --tooltip-bg: #1e293b;
+  --tooltip-text: #ffffff;
+  --tooltip-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  
+  /* Dropdown Light Theme */
+  --dropdown-bg: #ffffff;
+  --dropdown-border: #e2e8f0;
+  --dropdown-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+  --dropdown-item-hover-bg: #f8fafc;
+  --dropdown-item-text: #1e293b;
+  
+  /* Sidebar Light Theme */
+  --sidebar-bg: #ffffff;
+  --sidebar-border: #e2e8f0;
+  --sidebar-item-hover-bg: #f8fafc;
+  --sidebar-item-active-bg: #dbeafe;
+  --sidebar-item-text: #64748b;
+  --sidebar-item-active-text: #2563eb;
+  
+  /* Search Light Theme */
+  --search-bg: #ffffff;
+  --search-border: #cbd5e1;
+  --search-focus-border: #3b82f6;
+  --search-placeholder: #94a3b8;
+  --search-results-bg: #ffffff;
+  --search-results-border: #e2e8f0;
+  --search-highlight-bg: #fef3c7;
+  --search-highlight-text: #92400e;
+}
+
+/* ===== LIGHT THEME SPECIFIC ADJUSTMENTS ===== */
+
+/* Ensure proper contrast in light theme */
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* Light theme shadow adjustments */
+[data-theme="light"] .card,
+[data-theme="light"] .modal,
+[data-theme="light"] .dropdown {
+  box-shadow: var(--shadow-md);
+}
+
+[data-theme="light"] .card:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+/* Light theme focus states */
+[data-theme="light"] *:focus {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Light theme button focus */
+[data-theme="light"] .btn:focus {
+  box-shadow: var(--shadow-focus);
+}
+
+[data-theme="light"] .btn-danger:focus {
+  box-shadow: var(--shadow-focus-error);
+}
+
+[data-theme="light"] .btn-success:focus {
+  box-shadow: var(--shadow-focus-success);
+}
+
+/* Light theme form focus */
+[data-theme="light"] input:focus,
+[data-theme="light"] textarea:focus,
+[data-theme="light"] select:focus {
+  border-color: var(--input-border-focus);
+  box-shadow: var(--shadow-focus);
+}
+
+/* Light theme scrollbar styling */
+[data-theme="light"] ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+[data-theme="light"] ::-webkit-scrollbar-track {
+  background: var(--color-bg-secondary);
+}
+
+[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background: var(--color-border-medium);
+  border-radius: var(--radius-full);
+}
+
+[data-theme="light"] ::-webkit-scrollbar-thumb:hover {
+  background: var(--color-border-strong);
+}
+
+/* Light theme selection */
+[data-theme="light"] ::selection {
+  background: var(--color-primary-light);
+  color: var(--color-primary-dark);
+}
+
+/* Light theme code blocks */
+[data-theme="light"] pre,
+[data-theme="light"] code {
+  background: var(--code-bg);
+  color: var(--code-text);
+  border: 1px solid var(--code-border);
+}
+
+/* Light theme syntax highlighting */
+[data-theme="light"] .hljs-comment {
+  color: var(--syntax-comment);
+}
+
+[data-theme="light"] .hljs-keyword {
+  color: var(--syntax-keyword);
+}
+
+[data-theme="light"] .hljs-string {
+  color: var(--syntax-string);
+}
+
+[data-theme="light"] .hljs-number {
+  color: var(--syntax-number);
+}
+
+[data-theme="light"] .hljs-function {
+  color: var(--syntax-function);
+}
+
+/* ===== LIGHT THEME RESPONSIVE ADJUSTMENTS ===== */
+
+/* Mobile light theme adjustments */
+@media (max-width: 768px) {
+  [data-theme="light"] {
+    --card-shadow: var(--shadow-sm);
+    --card-shadow-hover: var(--shadow-md);
+  }
+}
+
+/* High contrast light theme */
+@media (prefers-contrast: high) {
+  [data-theme="light"] {
+    --color-border-light: #000000;
+    --color-border-medium: #000000;
+    --color-text-secondary: #000000;
+    --focus-ring-width: 3px;
+  }
+}
+
+/* Print optimizations for light theme */
+@media print {
+  [data-theme="light"] {
+    --color-bg-primary: #ffffff;
+    --color-bg-secondary: #ffffff;
+    --color-text-primary: #000000;
+    --color-text-secondary: #000000;
+    --card-shadow: none;
+    --modal-shadow: none;
+    --dropdown-shadow: none;
+  }
+}

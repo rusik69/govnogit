@@ -1,0 +1,173 @@
+# Production Docker Compose configuration
+# Optimized for production deployment with security and performance
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  db:
+    image: postgres:15-alpine
+    container_name: govnogit-db-prod
+    restart: always
+    environment:
+      POSTGRES_DB: ${DB_NAME:-govnogit}
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - postgres_prod_data:/var/lib/postgresql/data
+      - ./backend/database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    ports:
+      - "127.0.0.1:5432:5432"  # Bind to localhost only
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres} -d ${DB_NAME:-govnogit}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - prod-network
+
+  # Backend Application
+  backend:
+    image: ${DOCKER_REGISTRY:-}govnogit-backend:${IMAGE_TAG:-latest}
+    container_name: govnogit-backend-prod
+    restart: always
+    environment:
+      - GIN_MODE=release
+      - DB_DRIVER=postgres
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_USER=${DB_USER:-postgres}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - DB_NAME=${DB_NAME:-govnogit}
+      - DB_SSLMODE=disable
+      - JWT_SECRET=${JWT_SECRET}
+    volumes:
+      - app_prod_data:/app/data
+      - git_prod_repositories:/app/repositories
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - prod-network
+
+  # Frontend Application
+  frontend:
+    image: ${DOCKER_REGISTRY:-}govnogit-frontend:${IMAGE_TAG:-latest}
+    container_name: govnogit-frontend-prod
+    restart: always
+    depends_on:
+      - backend
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    networks:
+      - prod-network
+
+  # Nginx Reverse Proxy
+  proxy:
+    image: nginx:alpine
+    container_name: govnogit-proxy-prod
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - nginx_prod_logs:/var/log/nginx
+      - ssl_certificates:/etc/ssl/certs
+      - ./ssl:/etc/nginx/ssl:ro
+    depends_on:
+      - frontend
+      - backend
+    healthcheck:
+      test: ["CMD", "nginx", "-t"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    networks:
+      - prod-network
+
+  # Redis for caching
+  redis:
+    image: redis:7-alpine
+    container_name: govnogit-redis-prod
+    restart: always
+    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD}
+    volumes:
+      - redis_prod_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "--no-auth-warning", "-a", "${REDIS_PASSWORD}", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    networks:
+      - prod-network
+
+  # Backup service
+  backup:
+    image: postgres:15-alpine
+    container_name: govnogit-backup
+    restart: "no"
+    environment:
+      POSTGRES_DB: ${DB_NAME:-govnogit}
+      POSTGRES_USER: ${DB_USER:-postgres}
+      PGPASSWORD: ${DB_PASSWORD}
+    volumes:
+      - ./backups:/backups
+      - postgres_prod_data:/var/lib/postgresql/data
+    command: |
+      sh -c '
+        pg_dump -h db -U ${DB_USER:-postgres} ${DB_NAME:-govnogit} > /backups/backup_$$(date +%Y%m%d_%H%M%S).sql
+        find /backups -name "backup_*.sql" -mtime +7 -delete
+      '
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - prod-network
+    profiles:
+      - backup
+
+volumes:
+  postgres_prod_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ./volumes/postgres_data
+  app_prod_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ./volumes/app_data
+  git_prod_repositories:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ./volumes/git_repositories
+  nginx_prod_logs:
+    driver: local
+  redis_prod_data:
+    driver: local
+  ssl_certificates:
+    driver: local
+
+networks:
+  prod-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.21.0.0/16

@@ -1,0 +1,60 @@
+# Development Docker Compose configuration
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  db:
+    image: postgres:15-alpine
+    container_name: govnogit-db-dev
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: govnogit
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    volumes:
+      - postgres_dev_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d govnogit"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - dev-network
+
+  # Backend Application
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: govnogit-app-dev
+    restart: unless-stopped
+    environment:
+      - GIN_MODE=debug
+      - DB_DRIVER=postgres
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_USER=postgres
+      - DB_PASSWORD=password
+      - DB_NAME=govnogit
+      - DB_SSLMODE=disable
+      - JWT_SECRET=dev-secret-key
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./:/app:ro
+      - dev_repositories:/app/repositories
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - dev-network
+
+volumes:
+  postgres_dev_data:
+  dev_repositories:
+
+networks:
+  dev-network:
+    driver: bridge

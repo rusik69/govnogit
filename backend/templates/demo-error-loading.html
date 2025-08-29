@@ -1,0 +1,377 @@
+{{template "base.html" .}}
+
+{{define "title"}}Error Handling & Loading States Demo{{end}}
+
+{{define "content"}}
+<div class="demo-container">
+    <div class="demo-header">
+        <h1>Error Handling & Loading States Demo</h1>
+        <p>This page demonstrates the comprehensive error handling and loading state management system.</p>
+    </div>
+
+    <!-- Toast Notifications Demo -->
+    <section class="demo-section">
+        <h2>Toast Notifications</h2>
+        <div class="demo-controls">
+            <button class="btn btn-success" onclick="demoToasts('success')">Success Toast</button>
+            <button class="btn btn-danger" onclick="demoToasts('error')">Error Toast</button>
+            <button class="btn btn-warning" onclick="demoToasts('warning')">Warning Toast</button>
+            <button class="btn btn-primary" onclick="demoToasts('info')">Info Toast</button>
+            <button class="btn btn-secondary" onclick="demoToasts('loading')">Loading Toast</button>
+            <button class="btn btn-outline" onclick="demoToasts('action')">Action Toast</button>
+        </div>
+    </section>
+
+    <!-- Loading States Demo -->
+    <section class="demo-section">
+        <h2>Loading States</h2>
+        
+        <div class="demo-subsection">
+            <h3>Inline Spinners</h3>
+            <div class="demo-controls">
+                <button class="btn btn-primary" onclick="demoSpinner('spinner-demo', 'sm')">Small Spinner</button>
+                <button class="btn btn-primary" onclick="demoSpinner('spinner-demo', 'default')">Default Spinner</button>
+                <button class="btn btn-primary" onclick="demoSpinner('spinner-demo', 'lg')">Large Spinner</button>
+                <button class="btn btn-secondary" onclick="hideLoading('spinner-demo')">Hide Spinner</button>
+            </div>
+            <div id="spinner-demo" class="demo-target">
+                <p>This content will be replaced with a spinner</p>
+            </div>
+        </div>
+
+        <div class="demo-subsection">
+            <h3>Loading Overlay</h3>
+            <div class="demo-controls">
+                <button class="btn btn-primary" onclick="demoOverlay()">Show Overlay</button>
+                <button class="btn btn-secondary" onclick="hideLoading('overlay')">Hide Overlay</button>
+            </div>
+        </div>
+
+        <div class="demo-subsection">
+            <h3>Skeleton Loading</h3>
+            <div class="demo-controls">
+                <button class="btn btn-primary" onclick="demoSkeleton('skeleton-demo', 'text')">Text Skeleton</button>
+                <button class="btn btn-primary" onclick="demoSkeleton('skeleton-demo', 'card')">Card Skeleton</button>
+                <button class="btn btn-primary" onclick="demoSkeleton('skeleton-demo', 'commit')">Commit Skeleton</button>
+                <button class="btn btn-secondary" onclick="hideSkeleton('skeleton-demo')">Hide Skeleton</button>
+            </div>
+            <div id="skeleton-demo" class="demo-target">
+                <div class="sample-content">
+                    <h4>Sample Content</h4>
+                    <p>This is some sample content that will be replaced with skeleton loading.</p>
+                    <ul>
+                        <li>Item 1</li>
+                        <li>Item 2</li>
+                        <li>Item 3</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-subsection">
+            <h3>Progress Indicators</h3>
+            <div class="demo-controls">
+                <button class="btn btn-primary" onclick="demoProgress('start')">Start Progress</button>
+                <button class="btn btn-secondary" onclick="demoProgress('increment')">Increment</button>
+                <button class="btn btn-success" onclick="demoProgress('complete')">Complete</button>
+                <button class="btn btn-outline" onclick="demoProgress('reset')">Reset</button>
+            </div>
+            <div id="progress-demo" class="demo-target"></div>
+        </div>
+    </section>
+
+    <!-- Error Boundary Demo -->
+    <section class="demo-section">
+        <h2>Error Boundaries</h2>
+        <div class="demo-controls">
+            <button class="btn btn-danger" onclick="demoError('boundary-demo')">Trigger Error</button>
+            <button class="btn btn-success" onclick="recoverError('boundary-demo')">Recover</button>
+        </div>
+        <div id="boundary-demo" class="demo-target" data-error-boundary="true">
+            <div class="sample-content">
+                <h4>Protected Content</h4>
+                <p>This content is protected by an error boundary. Click "Trigger Error" to see the error handling in action.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- API Error Handling Demo -->
+    <section class="demo-section">
+        <h2>API Error Handling</h2>
+        <div class="demo-controls">
+            <button class="btn btn-primary" onclick="demoApiError('success')">Successful Request</button>
+            <button class="btn btn-warning" onclick="demoApiError('404')">404 Error</button>
+            <button class="btn btn-danger" onclick="demoApiError('500')">Server Error</button>
+            <button class="btn btn-secondary" onclick="demoApiError('network')">Network Error</button>
+            <button class="btn btn-outline" onclick="demoApiError('timeout')">Timeout Error</button>
+        </div>
+        <div id="api-demo" class="demo-target">
+            <p>API request results will appear here</p>
+        </div>
+    </section>
+
+    <!-- Form Error Handling Demo -->
+    <section class="demo-section">
+        <h2>Form Error Handling</h2>
+        <form id="demo-form" class="demo-form" onsubmit="return false;">
+            <div class="form-group">
+                <label for="demo-email">Email (required)</label>
+                <input type="email" id="demo-email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="demo-password">Password (min 8 characters)</label>
+                <input type="password" id="demo-password" name="password" minlength="8" required>
+            </div>
+            <div class="form-group">
+                <label for="demo-confirm">Confirm Password</label>
+                <input type="password" id="demo-confirm" name="confirm_password" required>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Submit</button>
+                <button type="button" class="btn btn-secondary" onclick="clearFormErrors()">Clear Errors</button>
+            </div>
+        </form>
+    </section>
+</div>
+{{end}}
+
+{{define "scripts"}}
+<script>
+// Demo variables
+let demoProgress = null;
+let demoBoundary = null;
+let demoFormHandler = null;
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize form error handler
+    demoFormHandler = createFormErrorHandler('demo-form');
+    
+    // Initialize error boundary for demo
+    demoBoundary = createErrorBoundary('boundary-demo', {
+        title: 'Demo Error Occurred',
+        message: 'This is a demonstration of the error boundary system.',
+        showDetails: true,
+        showReload: false,
+        showReport: true
+    });
+});
+
+// Toast notification demos
+function demoToasts(type) {
+    switch (type) {
+        case 'success':
+            toastSystem.success('Operation completed successfully!');
+            break;
+        case 'error':
+            toastSystem.error('Something went wrong. Please try again.');
+            break;
+        case 'warning':
+            toastSystem.warning('This action cannot be undone.');
+            break;
+        case 'info':
+            toastSystem.info('Here is some useful information.');
+            break;
+        case 'loading':
+            const loadingId = toastSystem.loading('Processing your request...');
+            setTimeout(() => {
+                toastSystem.remove(loadingId);
+                toastSystem.success('Request completed!');
+            }, 3000);
+            break;
+        case 'action':
+            toastSystem.info('Click the action button to learn more.', {
+                action: () => alert('Action button clicked!'),
+                actionText: 'Learn More'
+            });
+            break;
+    }
+}
+
+// Loading spinner demos
+function demoSpinner(elementId, size) {
+    showLoading(elementId, { 
+        size: size, 
+        text: size === 'lg' ? 'Loading large operation...' : 'Loading...' 
+    });
+}
+
+// Loading overlay demo
+function demoOverlay() {
+    showLoading(null, { overlay: true, message: 'Loading application data...' });
+    
+    // Auto-hide after 3 seconds
+    setTimeout(() => {
+        hideLoading('overlay');
+        toastSystem.success('Data loaded successfully!');
+    }, 3000);
+}
+
+// Skeleton loading demos
+function demoSkeleton(elementId, type) {
+    const options = {
+        text: { lines: 4 },
+        card: { count: 2 },
+        commit: { count: 3 }
+    };
+    
+    showSkeleton(elementId, type, options[type] || {});
+    
+    // Auto-restore after 3 seconds
+    setTimeout(() => {
+        hideSkeleton(elementId);
+        toastSystem.info(`${type} skeleton demo completed`);
+    }, 3000);
+}
+
+// Progress indicator demo
+function demoProgress(action) {
+    if (action === 'start') {
+        if (demoProgress) {
+            demoProgress.destroy();
+        }
+        demoProgress = createProgress('progress-demo', {
+            striped: true,
+            theme: 'primary',
+            showPercent: true
+        });
+        demoProgress.setProgress(0);
+        
+        // Simulate progress
+        let progress = 0;
+        const interval = setInterval(() => {
+            progress += Math.random() * 15;
+            if (progress >= 100) {
+                progress = 100;
+                clearInterval(interval);
+                toastSystem.success('Progress completed!');
+            }
+            demoProgress.setProgress(progress);
+        }, 500);
+        
+    } else if (demoProgress) {
+        switch (action) {
+            case 'increment':
+                demoProgress.increment(10);
+                break;
+            case 'complete':
+                demoProgress.complete();
+                toastSystem.success('Progress completed!');
+                break;
+            case 'reset':
+                demoProgress.reset();
+                break;
+        }
+    }
+}
+
+// Error boundary demo
+function demoError(elementId) {
+    if (demoBoundary) {
+        // Simulate an error
+        const error = new Error('This is a demonstration error');
+        error.stack = 'Error: This is a demonstration error\n    at demoError (demo.js:1:1)';
+        demoBoundary.handleError(error, {
+            context: 'Demo error boundary test',
+            userAction: 'Clicked trigger error button'
+        });
+    }
+}
+
+function recoverError(elementId) {
+    if (demoBoundary) {
+        demoBoundary.recover();
+        toastSystem.success('Error boundary recovered successfully!');
+    }
+}
+
+// API error handling demo
+async function demoApiError(type) {
+    const resultDiv = document.getElementById('api-demo');
+    resultDiv.innerHTML = '<div class="loading-spinner"><div class="spinner"></div> Making request...</div>';
+    
+    try {
+        let url, options;
+        
+        switch (type) {
+            case 'success':
+                // Mock successful response
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                resultDiv.innerHTML = '<div class="success">✅ Request completed successfully!</div>';
+                toastSystem.success('API request successful');
+                return;
+                
+            case '404':
+                url = '/api/nonexistent';
+                break;
+                
+            case '500':
+                url = '/api/error';
+                break;
+                
+            case 'network':
+                // Simulate network error
+                throw new TypeError('Network request failed');
+                
+            case 'timeout':
+                // Simulate timeout
+                const error = new Error('Request timeout');
+                error.type = 'timeout';
+                throw error;
+        }
+        
+        // Make actual API request (will likely fail for demo purposes)
+        const response = await fetch(url, { 
+            method: 'GET',
+            headers: { 'Content-Type': 'application/json' }
+        });
+        
+        if (!response.ok) {
+            const error = new Error(`HTTP ${response.status}`);
+            error.status = response.status;
+            throw error;
+        }
+        
+        const data = await response.text();
+        resultDiv.innerHTML = `<div class="success">✅ ${data}</div>`;
+        
+    } catch (error) {
+        console.error('Demo API error:', error);
+        resultDiv.innerHTML = `<div class="error">❌ Error: ${error.message}</div>`;
+        
+        // Demonstrate the global error handling
+        handleApiError(error, '/demo/api');
+    }
+}
+
+// Form error demo
+function clearFormErrors() {
+    if (demoFormHandler) {
+        demoFormHandler.clearErrors();
+        toastSystem.info('Form errors cleared');
+    }
+}
+
+// Add some styling for the demo
+const demoStyles = `
+<style>
+.demo-container { max-width: 1000px; margin: 0 auto; padding: 2rem; }
+.demo-section { margin-bottom: 3rem; padding: 2rem; background: white; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+.demo-subsection { margin: 2rem 0; padding: 1.5rem; background: #f8f9fa; border-radius: 6px; }
+.demo-controls { margin-bottom: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.demo-target { min-height: 100px; padding: 1rem; border: 2px dashed #e9ecef; border-radius: 6px; background: #f8f9fa; }
+.demo-form { max-width: 400px; }
+.form-group { margin-bottom: 1rem; }
+.form-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; }
+.form-group input { width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px; }
+.form-group input.error { border-color: #dc3545; }
+.field-error { color: #dc3545; font-size: 0.875rem; margin-top: 0.25rem; }
+.form-actions { display: flex; gap: 0.5rem; }
+.success { color: #28a745; padding: 1rem; }
+.error { color: #dc3545; padding: 1rem; }
+.sample-content { padding: 1rem; }
+</style>
+`;
+
+document.head.insertAdjacentHTML('beforeend', demoStyles);
+</script>
+{{end}}

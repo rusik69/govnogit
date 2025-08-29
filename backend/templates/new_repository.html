@@ -1,0 +1,50 @@
+{{template "base.html" .}}
+
+{{define "title"}}New Repository - Govnogit{{end}}
+
+{{define "content"}}
+<div class="page-header">
+    <h1 class="page-title">Create a new repository</h1>
+</div>
+
+<div class="form-container">
+    <form class="repository-form" action="/repositories" method="post" aria-labelledby="page-title" novalidate>
+        <div class="form-group">
+            <label for="name" class="form-label">
+                Repository name
+                <span class="required-indicator" aria-hidden="true">*</span>
+            </label>
+            <input type="text" id="name" name="name" class="form-input" required 
+                   placeholder="my-awesome-project" value="{{.Name}}"
+                   pattern="[a-zA-Z0-9._-]+" 
+                   aria-required="true" aria-describedby="name-help"
+                   autocomplete="off" autocapitalize="none">
+            <div id="name-help" class="form-help">
+                Repository name can only contain letters, numbers, dots, hyphens, and underscores.
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="description" class="form-label">Description</label>
+            <textarea id="description" name="description" class="form-textarea" rows="3" 
+                      placeholder="A short description of your repository"
+                      aria-describedby="description-help">{{.Description}}</textarea>
+            <div id="description-help" class="form-help sr-only">
+                Provide an optional description to help others understand your repository's purpose
+            </div>
+        </div>
+        
+        <div class="form-actions" role="group" aria-label="Form actions">
+            <button type="submit" class="btn btn-primary" aria-describedby="create-help">
+                Create Repository
+            </button>
+            <div id="create-help" class="form-help sr-only">
+                Click to create your new repository with the specified name and description
+            </div>
+            <a href="/repositories" class="btn btn-secondary" aria-label="Cancel repository creation and return to repositories list">
+                Cancel
+            </a>
+        </div>
+    </form>
+</div>
+{{end}}

@@ -1,0 +1,481 @@
+/**
+ * Theme Toggle Component Styles
+ * Provides comprehensive styling for the theme toggle button with accessibility support
+ */
+
+/* Base theme toggle styles */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border-medium);
+  border-radius: 0.5rem;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  
+  /* Accessibility - minimum touch target size */
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* Hover states */
+.theme-toggle:hover:not(:disabled) {
+  background: var(--color-bg-secondary);
+  border-color: var(--color-border-light);
+  color: var(--color-text-primary);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Focus states for accessibility */
+.theme-toggle:focus {
+  outline: 2px solid var(--color-accent-primary);
+  outline-offset: 2px;
+  border-color: var(--color-accent-primary);
+}
+
+.theme-toggle:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--color-accent-primary);
+  outline-offset: 2px;
+}
+
+/* Active/pressed state */
+.theme-toggle:active:not(:disabled) {
+  transform: translateY(0);
+  background: var(--color-bg-tertiary);
+  box-shadow: inset var(--shadow-sm);
+}
+
+/* Disabled state */
+.theme-toggle:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+  transform: none;
+}
+
+/* Loading state */
+.theme-toggle--loading {
+  pointer-events: none;
+}
+
+/* Size variants */
+.theme-toggle--small {
+  padding: 0.375rem;
+  min-width: 36px;
+  min-height: 36px;
+  font-size: 0.75rem;
+  gap: 0.375rem;
+}
+
+.theme-toggle--large {
+  padding: 0.75rem;
+  min-width: 52px;
+  min-height: 52px;
+  font-size: 1rem;
+  gap: 0.75rem;
+}
+
+/* Visual variants */
+.theme-toggle--minimal {
+  border: none;
+  background: transparent;
+}
+
+.theme-toggle--minimal:hover:not(:disabled) {
+  background: var(--color-bg-secondary);
+}
+
+.theme-toggle--outlined {
+  background: transparent;
+  border-width: 2px;
+}
+
+.theme-toggle--outlined:hover:not(:disabled) {
+  background: var(--color-bg-primary);
+  border-color: var(--color-accent-primary);
+}
+
+/* Icon styles */
+.theme-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.theme-toggle--small .theme-icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.theme-toggle--large .theme-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.theme-toggle:hover:not(:disabled) .theme-icon {
+  transform: scale(1.1);
+}
+
+/* Loading animation */
+.theme-icon--spinning {
+  animation: theme-toggle-spin 1s linear infinite;
+}
+
+@keyframes theme-toggle-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Label styles */
+.theme-toggle__label {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Screen reader only content */
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .theme-toggle {
+    border-width: 2px;
+    border-color: ButtonText;
+    background: ButtonFace;
+    color: ButtonText;
+  }
+  
+  .theme-toggle:focus {
+    outline-width: 3px;
+    outline-color: Highlight;
+  }
+  
+  .theme-toggle:hover:not(:disabled) {
+    background: Highlight;
+    color: HighlightText;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle,
+  .theme-icon {
+    transition: none;
+  }
+  
+  .theme-toggle:hover:not(:disabled) {
+    transform: none;
+  }
+  
+  .theme-icon--spinning {
+    animation: none;
+  }
+}
+
+/* Print styles */
+@media print {
+  .theme-toggle {
+    display: none;
+  }
+}
+
+/* Mobile touch improvements */
+@media (hover: none) and (pointer: coarse) {
+  .theme-toggle {
+    min-width: 48px;
+    min-height: 48px;
+    padding: 0.625rem;
+  }
+  
+  .theme-toggle--small {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0.5rem;
+  }
+  
+  .theme-toggle--large {
+    min-width: 56px;
+    min-height: 56px;
+    padding: 0.875rem;
+  }
+  
+  .theme-toggle:hover {
+    transform: none;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .theme-toggle__label {
+    display: none;
+  }
+}
+
+/* Focus ring improvements for different input methods */
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--color-accent-primary);
+  outline-offset: 2px;
+}
+
+/* Ensure proper contrast in all themes */
+[data-theme="light"] .theme-toggle {
+  --local-bg: var(--color-bg-primary);
+  --local-border: var(--color-border-medium);
+  --local-text: var(--color-text-secondary);
+}
+
+[data-theme="dark"] .theme-toggle {
+  --local-bg: var(--color-bg-primary);
+  --local-border: var(--color-border-medium);
+  --local-text: var(--color-text-secondary);
+}
+
+/* Animation for theme transitions */
+.theme-toggle {
+  transition: 
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* ===== THEME TOGGLE CONTAINER ===== */
+.theme-toggle-container {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ===== HIGH CONTRAST TOGGLE ===== */
+.high-contrast-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.375rem;
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border-medium);
+  border-radius: 0.375rem;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  
+  /* Accessibility - minimum touch target size */
+  min-width: 36px;
+  min-height: 36px;
+}
+
+/* High contrast toggle hover states */
+.high-contrast-toggle:hover:not(:disabled) {
+  background: var(--color-bg-secondary);
+  border-color: var(--color-border-strong);
+  color: var(--color-text-secondary);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+/* High contrast toggle focus states */
+.high-contrast-toggle:focus {
+  outline: 2px solid var(--color-accent-primary);
+  outline-offset: 2px;
+  border-color: var(--color-accent-primary);
+}
+
+.high-contrast-toggle:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.high-contrast-toggle:focus-visible {
+  outline: 2px solid var(--color-accent-primary);
+  outline-offset: 2px;
+}
+
+/* High contrast toggle active state */
+.high-contrast-toggle:active:not(:disabled) {
+  transform: translateY(0);
+  background: var(--color-bg-tertiary);
+  box-shadow: inset var(--shadow-sm);
+}
+
+/* High contrast toggle active/pressed state */
+.high-contrast-toggle--active {
+  background: var(--color-accent-primary);
+  border-color: var(--color-accent-primary);
+  color: var(--color-text-inverse);
+}
+
+.high-contrast-toggle--active:hover:not(:disabled) {
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+}
+
+/* High contrast toggle size variants */
+.high-contrast-toggle--small {
+  padding: 0.25rem;
+  min-width: 32px;
+  min-height: 32px;
+  font-size: 0.625rem;
+  gap: 0.125rem;
+}
+
+.high-contrast-toggle--medium {
+  padding: 0.375rem;
+  min-width: 36px;
+  min-height: 36px;
+  font-size: 0.75rem;
+  gap: 0.25rem;
+}
+
+.high-contrast-toggle--large {
+  padding: 0.5rem;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 0.875rem;
+  gap: 0.375rem;
+}
+
+/* Contrast icon styles */
+.contrast-icon {
+  width: 1rem;
+  height: 1rem;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.high-contrast-toggle--small .contrast-icon {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.high-contrast-toggle--large .contrast-icon {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.high-contrast-toggle:hover:not(:disabled) .contrast-icon {
+  transform: scale(1.1);
+}
+
+/* High contrast toggle label */
+.high-contrast-toggle__label {
+  font-weight: 600;
+  white-space: nowrap;
+  font-size: inherit;
+}
+
+/* High contrast mode specific styles */
+@media (prefers-contrast: high), [data-theme="high-contrast"], [data-theme="high-contrast-dark"] {
+  .theme-toggle-container {
+    gap: 0.75rem;
+  }
+  
+  .theme-toggle,
+  .high-contrast-toggle {
+    border-width: 2px;
+    font-weight: bold;
+  }
+  
+  .theme-toggle:focus,
+  .high-contrast-toggle:focus {
+    outline-width: 3px;
+    outline-offset: 3px;
+  }
+  
+  .high-contrast-toggle--active {
+    background: #0000ff !important;
+    border-color: #0000ff !important;
+    color: #ffffff !important;
+  }
+  
+  [data-theme="high-contrast-dark"] .high-contrast-toggle--active {
+    background: #00ffff !important;
+    border-color: #00ffff !important;
+    color: #000000 !important;
+  }
+}
+
+/* Mobile touch improvements for high contrast toggle */
+@media (hover: none) and (pointer: coarse) {
+  .high-contrast-toggle {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0.5rem;
+  }
+  
+  .high-contrast-toggle--small {
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0.375rem;
+  }
+  
+  .high-contrast-toggle--large {
+    min-width: 48px;
+    min-height: 48px;
+    padding: 0.625rem;
+  }
+  
+  .high-contrast-toggle:hover {
+    transform: none;
+  }
+}
+
+/* Responsive adjustments for high contrast toggle */
+@media (max-width: 768px) {
+  .high-contrast-toggle__label {
+    display: none;
+  }
+  
+  .theme-toggle-container {
+    gap: 0.375rem;
+  }
+}
+
+/* Reduced motion support for high contrast toggle */
+@media (prefers-reduced-motion: reduce) {
+  .high-contrast-toggle,
+  .contrast-icon {
+    transition: none;
+  }
+  
+  .high-contrast-toggle:hover:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* Print styles for high contrast toggle */
+@media print {
+  .high-contrast-toggle {
+    display: none;
+  }
+}

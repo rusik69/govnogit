@@ -1,0 +1,55 @@
+{{template "base.html" .}}
+
+{{define "title"}}Login - Govnogit{{end}}
+
+{{define "content"}}
+<div class="auth-container">
+    <div class="auth-card" role="region" aria-labelledby="login-heading">
+        <h1 id="login-heading" class="auth-title">Sign In</h1>
+        <p class="auth-subtitle">Welcome back to Govnogit</p>
+        
+        <form class="auth-form" action="/login" method="post" aria-labelledby="login-heading" novalidate>
+            <div class="form-group">
+                <label for="username" class="form-label">
+                    Username
+                    <span class="required-indicator" aria-hidden="true">*</span>
+                </label>
+                <input type="text" id="username" name="username" class="form-input" required 
+                       placeholder="Enter your username" value="{{.Username}}"
+                       aria-required="true" aria-describedby="username-help"
+                       autocomplete="username" autocapitalize="none">
+                <div id="username-help" class="form-help sr-only">
+                    Enter your username to sign in to your account
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="password" class="form-label">
+                    Password
+                    <span class="required-indicator" aria-hidden="true">*</span>
+                </label>
+                <input type="password" id="password" name="password" class="form-input" required 
+                       placeholder="Enter your password"
+                       aria-required="true" aria-describedby="password-help"
+                       autocomplete="current-password">
+                <div id="password-help" class="form-help sr-only">
+                    Enter your password to sign in to your account
+                </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary" aria-describedby="signin-help">
+                Sign In
+            </button>
+            <div id="signin-help" class="form-help sr-only">
+                Click to sign in to your Govnogit account
+            </div>
+        </form>
+        
+        <div class="auth-footer" role="complementary" aria-label="Alternative actions">
+            <p>Don't have an account? 
+               <a href="/register" aria-label="Create a new Govnogit account">Sign up</a>
+            </p>
+        </div>
+    </div>
+</div>
+{{end}}

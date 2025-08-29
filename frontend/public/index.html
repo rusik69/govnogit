@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+    <!-- Responsive Design -->
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#6366f1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Govnogit">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="msapplication-TileColor" content="#6366f1">
+    <meta name="msapplication-config" content="/browserconfig.xml">
+    
+    <!-- SEO and Description -->
+    <meta name="description" content="A comprehensive Git repository management platform with advanced user management and organization features">
+    <meta name="keywords" content="git, repository, management, user management, organizations, collaboration, development">
+    <meta name="author" content="Govnogit">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Govnogit - User Management">
+    <meta property="og:description" content="A comprehensive Git repository management platform with advanced user management and organization features">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="/">
+    <meta property="og:image" content="/icons/icon-512x512.png">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Govnogit - User Management">
+    <meta name="twitter:description" content="A comprehensive Git repository management platform with advanced user management and organization features">
+    <meta name="twitter:image" content="/icons/icon-512x512.png">
+    
+    <!-- Favicon and Icons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#6366f1">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    
+    <!-- Preconnect for Performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    
+    <!-- Accessibility -->
+    <meta name="color-scheme" content="light dark">
+    
+    <title>Govnogit - User Management</title>
+    
+    <!-- Skip Link for Accessibility -->
+    <style>
+      .skip-link {
+        position: absolute;
+        top: -40px;
+        left: 6px;
+        background: #6366f1;
+        color: white;
+        padding: 8px 16px;
+        text-decoration: none;
+        border-radius: 4px;
+        z-index: 10000;
+        font-weight: 500;
+      }
+      .skip-link:focus {
+        top: 6px;
+      }
+      
+      /* Loading styles */
+      .app-loading {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        background: #f8fafc;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      }
+      
+      .loading-spinner {
+        width: 40px;
+        height: 40px;
+        border: 4px solid #e2e8f0;
+        border-top: 4px solid #6366f1;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin-bottom: 16px;
+      }
+      
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      
+      .loading-text {
+        color: #64748b;
+        font-size: 16px;
+        margin: 0;
+      }
+      
+      /* Hide loading when app is ready */
+      #app:not(:empty) + .app-loading {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Skip Link for Screen Readers -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <!-- ARIA Live Regions for Screen Reader Announcements -->
+    <div id="live-region-polite" aria-live="polite" aria-atomic="true" class="sr-only"></div>
+    <div id="live-region-assertive" aria-live="assertive" aria-atomic="true" class="sr-only"></div>
+    
+    <noscript>
+      <div style="padding: 2rem; text-align: center; background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; border-radius: 8px; margin: 1rem;">
+        <h1>JavaScript Required</h1>
+        <p><strong>We're sorry but Govnogit doesn't work properly without JavaScript enabled.</strong></p>
+        <p>Please enable JavaScript in your browser settings to continue using this application.</p>
+        <p>For help enabling JavaScript, visit: <a href="https://enable-javascript.com/" target="_blank" rel="noopener noreferrer">enable-javascript.com</a></p>
+      </div>
+    </noscript>
+    
+    <!-- Main App Container -->
+    <div id="app" role="main"></div>
+    
+    <!-- Loading Fallback -->
+    <div class="app-loading">
+      <div class="loading-spinner"></div>
+      <p class="loading-text">Loading Govnogit...</p>
+    </div>
+    
+    <!-- Service Worker Registration -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js')
+            .then((registration) => {
+              console.log('SW registered: ', registration);
+            })
+            .catch((registrationError) => {
+              console.log('SW registration failed: ', registrationError);
+            });
+        });
+      }
+    </script>
+    
+    <!-- built files will be auto injected -->
+  </body>
+</html>

@@ -1,0 +1,82 @@
+# Binaries
+govnogit
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Build output
+build/
+dist/
+
+# Test binary, built with `go test -c`
+*.test
+
+# Output of the go coverage tool
+*.out
+coverage.out
+coverage.html
+
+# Go workspace file
+go.work
+
+# Vendor directory
+vendor/
+
+# Dependency directories
+node_modules/
+
+# Environment files
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+data/
+
+# Log files
+*.log
+logs/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Test repositories
+test_repositories_*/
+
+# Air configuration
+.air.toml
+
+# Docker volumes
+volumes/
+
+# Git repositories (for the hosting service)
+repositories/
+
+# Test output
+test-report.json
+golint-report.out
+govet-report.out
+
+# Cache
+.cache/

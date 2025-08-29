@@ -1,0 +1,146 @@
+# Docker Compose configuration for Govnogit
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  db:
+    image: postgres:15-alpine
+    container_name: govnogit-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: govnogit
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d govnogit"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - govnogit-network
+
+  # Backend Application
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: govnogit-app
+    restart: unless-stopped
+    environment:
+      - GIN_MODE=release
+      - DB_DRIVER=postgres
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_USER=postgres
+      - DB_PASSWORD=password
+      - DB_NAME=govnogit
+      - DB_SSLMODE=disable
+      - JWT_SECRET=your-secret-key-change-in-production
+    ports:
+      - "8080:8080"
+    volumes:
+      - app_data:/app/data
+      - git_repositories:/app/repositories
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - govnogit-network
+
+  # Nginx Frontend Proxy (optional)
+  nginx:
+    image: nginx:alpine
+    container_name: govnogit-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - nginx_logs:/var/log/nginx
+      - ssl_certificates:/etc/ssl/certs
+    depends_on:
+      - app
+    healthcheck:
+      test: ["CMD", "nginx", "-t"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    networks:
+      - govnogit-network
+    profiles:
+      - production
+
+  # Redis for caching (optional)
+  redis:
+    image: redis:7-alpine
+    container_name: govnogit-redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    networks:
+      - govnogit-network
+    profiles:
+      - caching
+
+# Named volumes for persistent data
+volumes:
+  postgres_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ./volumes/postgres_data
+  
+  app_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ./volumes/app_data
+  
+  git_repositories:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ./volumes/git_repositories
+  
+  nginx_logs:
+    driver: local
+  
+  redis_data:
+    driver: local
+  
+  ssl_certificates:
+    driver: local
+
+# Network configuration
+networks:
+  govnogit-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16

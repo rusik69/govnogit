@@ -1,0 +1,143 @@
+# Production Docker Compose configuration
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  db:
+    image: postgres:15-alpine
+    container_name: govnogit-db-prod
+    restart: always
+    environment:
+      POSTGRES_DB: govnogit
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-password}
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - postgres_prod_data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    ports:
+      - "127.0.0.1:5432:5432"  # Bind to localhost only
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres} -d govnogit"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - prod-network
+
+  # Backend Application
+  app:
+    image: ghcr.io/rusik69/govnogit:latest
+    container_name: govnogit-app-prod
+    restart: always
+    environment:
+      - GIN_MODE=release
+      - DB_DRIVER=postgres
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_USER=${DB_USER:-postgres}
+      - DB_PASSWORD=${DB_PASSWORD:-password}
+      - DB_NAME=govnogit
+      - DB_SSLMODE=disable
+      - JWT_SECRET=${JWT_SECRET}
+    volumes:
+      - app_prod_data:/app/data
+      - git_prod_repositories:/app/repositories
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - prod-network
+
+  # Nginx Frontend Proxy
+  nginx:
+    image: nginx:alpine
+    container_name: govnogit-nginx-prod
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - nginx_prod_logs:/var/log/nginx
+      - ssl_certificates:/etc/ssl/certs
+      - ./ssl:/etc/nginx/ssl:ro
+    depends_on:
+      - app
+    healthcheck:
+      test: ["CMD", "nginx", "-t"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    networks:
+      - prod-network
+
+  # Redis for caching
+  redis:
+    image: redis:7-alpine
+    container_name: govnogit-redis-prod
+    restart: always
+    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD}
+    volumes:
+      - redis_prod_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "--no-auth-warning", "-a", "${REDIS_PASSWORD}", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    networks:
+      - prod-network
+
+  # Backup service
+  backup:
+    image: postgres:15-alpine
+    container_name: govnogit-backup
+    restart: "no"
+    environment:
+      POSTGRES_DB: govnogit
+      POSTGRES_USER: ${DB_USER:-postgres}
+      PGPASSWORD: ${DB_PASSWORD:-password}
+    volumes:
+      - ./backups:/backups
+      - postgres_prod_data:/var/lib/postgresql/data
+    command: |
+      sh -c '
+        pg_dump -h db -U ${DB_USER:-postgres} govnogit > /backups/backup_$$(date +%Y%m%d_%H%M%S).sql
+        find /backups -name "backup_*.sql" -mtime +7 -delete
+      '
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - prod-network
+    profiles:
+      - backup
+
+volumes:
+  postgres_prod_data:
+    driver: local
+  app_prod_data:
+    driver: local
+  git_prod_repositories:
+    driver: local
+  nginx_prod_logs:
+    driver: local
+  redis_prod_data:
+    driver: local
+  ssl_certificates:
+    driver: local
+
+networks:
+  prod-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.21.0.0/16

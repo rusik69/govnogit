@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{block "title" .}}Govnogit{{end}}</title>
+    <link rel="stylesheet" href="/static/css/main.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📁</text></svg>">
+    {{block "head" .}}{{end}}
+</head>
+<body>
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="/" class="brand-link" aria-label="Govnogit home">
+                    <span class="brand-icon" aria-hidden="true">📁</span>
+                    <span class="brand-text">Govnogit</span>
+                </a>
+            </div>
+            <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
+                <span class="nav-toggle-icon" aria-hidden="true">☰</span>
+            </button>
+            <div class="nav-menu" id="nav-menu" role="menubar">
+                {{if .User}}
+                    <a href="/repositories" class="nav-link" role="menuitem" aria-label="View repositories">Repositories</a>
+                    <a href="/profile" class="nav-link" role="menuitem" aria-label="View profile">Profile</a>
+                    <a href="/logout" class="nav-link" role="menuitem" aria-label="Sign out">Logout</a>
+                {{else}}
+                    <a href="/login" class="nav-link" role="menuitem" aria-label="Sign in to your account">Login</a>
+                    <a href="/register" class="nav-link" role="menuitem" aria-label="Create new account">Register</a>
+                {{end}}
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content" role="main" aria-label="Main content">
+        {{if .Flash}}
+            <div class="flash-message flash-{{.Flash.Type}}" role="alert" aria-live="polite" aria-atomic="true">
+                {{.Flash.Message}}
+            </div>
+        {{end}}
+        
+        {{block "content" .}}{{end}}
+    </main>
+
+    <footer class="footer" role="contentinfo" aria-label="Site footer">
+        <div class="footer-container">
+            <p>&copy; 2024 Govnogit. Built with Go.</p>
+        </div>
+    </footer>
+
+    <script src="/static/js/main.js"></script>
+    <script src="/static/js/loading-states.js"></script>
+    <script src="/static/js/error-boundary.js"></script>
+    {{block "scripts" .}}{{end}}
+</body>
+</html>

@@ -1,0 +1,649 @@
+/**
+ * High Contrast Theme
+ * 
+ * This file provides high contrast mode support for users with visual impairments
+ * or those who prefer maximum contrast for better readability.
+ */
+
+/* ===== HIGH CONTRAST LIGHT MODE ===== */
+@media (prefers-contrast: high), [data-theme="high-contrast"] {
+  :root {
+    /* High contrast background colors */
+    --color-bg-primary: #ffffff;
+    --color-bg-secondary: #ffffff;
+    --color-bg-tertiary: #f0f0f0;
+    --color-bg-quaternary: #e0e0e0;
+    
+    /* High contrast text colors */
+    --color-text-primary: #000000;
+    --color-text-secondary: #000000;
+    --color-text-muted: #333333;
+    --color-text-inverse: #ffffff;
+    --color-text-disabled: #666666;
+    
+    /* High contrast border colors */
+    --color-border-light: #000000;
+    --color-border-medium: #000000;
+    --color-border-strong: #000000;
+    --color-border-focus: #0000ff;
+    
+    /* High contrast brand colors */
+    --color-primary: #0000ff;
+    --color-primary-hover: #0000cc;
+    --color-primary-active: #000099;
+    --color-primary-light: #e6e6ff;
+    --color-primary-dark: #000066;
+    
+    /* High contrast semantic colors */
+    --color-success: #008000;
+    --color-success-hover: #006600;
+    --color-success-light: #e6ffe6;
+    --color-success-dark: #004400;
+    
+    --color-warning: #ff8c00;
+    --color-warning-hover: #ff7700;
+    --color-warning-light: #fff4e6;
+    --color-warning-dark: #cc5500;
+    
+    --color-error: #ff0000;
+    --color-error-hover: #cc0000;
+    --color-error-light: #ffe6e6;
+    --color-error-dark: #990000;
+    
+    --color-info: #0000ff;
+    --color-info-hover: #0000cc;
+    --color-info-light: #e6e6ff;
+    --color-info-dark: #000099;
+    
+    /* High contrast component colors */
+    --nav-bg: #ffffff;
+    --nav-border: #000000;
+    --nav-text: #000000;
+    --nav-text-muted: #333333;
+    --nav-link-hover-bg: #f0f0f0;
+    --nav-link-active-bg: #e6e6ff;
+    --nav-link-active-text: #0000ff;
+    
+    --card-bg: #ffffff;
+    --card-border: #000000;
+    --card-shadow: none;
+    --card-shadow-hover: none;
+    
+    --input-bg: #ffffff;
+    --input-border: #000000;
+    --input-border-focus: #0000ff;
+    --input-text: #000000;
+    --input-placeholder: #666666;
+    --input-disabled-bg: #f0f0f0;
+    --input-disabled-text: #666666;
+    
+    --btn-primary-bg: #0000ff;
+    --btn-primary-hover-bg: #0000cc;
+    --btn-primary-text: #ffffff;
+    --btn-primary-border: #0000ff;
+    
+    --btn-secondary-bg: #ffffff;
+    --btn-secondary-hover-bg: #f0f0f0;
+    --btn-secondary-text: #000000;
+    --btn-secondary-border: #000000;
+    
+    --btn-danger-bg: #ff0000;
+    --btn-danger-hover-bg: #cc0000;
+    --btn-danger-text: #ffffff;
+    --btn-danger-border: #ff0000;
+    
+    --table-bg: #ffffff;
+    --table-border: #000000;
+    --table-header-bg: #f0f0f0;
+    --table-header-text: #000000;
+    --table-row-hover-bg: #f8f8f8;
+    --table-stripe-bg: #f8f8f8;
+    
+    --modal-bg: #ffffff;
+    --modal-border: #000000;
+    --modal-shadow: none;
+    --modal-overlay-bg: rgba(0, 0, 0, 0.8);
+    
+    --tooltip-bg: #000000;
+    --tooltip-text: #ffffff;
+    --tooltip-shadow: none;
+    
+    --code-bg: #f0f0f0;
+    --code-text: #000000;
+    --code-border: #000000;
+    
+    /* Enhanced focus indicators */
+    --focus-ring-width: 3px;
+    --focus-ring-offset: 2px;
+    --focus-ring-color: #0000ff;
+    --focus-ring-opacity: 1;
+    
+    /* High contrast shadows (disabled) */
+    --shadow-xs: none;
+    --shadow-sm: none;
+    --shadow-md: none;
+    --shadow-lg: none;
+    --shadow-xl: none;
+    --shadow-2xl: none;
+    --shadow-focus: 0 0 0 3px #0000ff;
+    --shadow-focus-error: 0 0 0 3px #ff0000;
+    --shadow-focus-success: 0 0 0 3px #008000;
+  }
+  
+  /* Force borders on all interactive elements */
+  button, .btn, input, textarea, select, .form-control {
+    border: 2px solid #000000 !important;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+  }
+  
+  .btn-primary {
+    background-color: #0000ff !important;
+    color: #ffffff !important;
+    border-color: #0000ff !important;
+  }
+  
+  .btn-danger {
+    background-color: #ff0000 !important;
+    color: #ffffff !important;
+    border-color: #ff0000 !important;
+  }
+  
+  .btn-success {
+    background-color: #008000 !important;
+    color: #ffffff !important;
+    border-color: #008000 !important;
+  }
+  
+  /* Enhanced focus indicators */
+  *:focus, *:focus-visible {
+    outline: 3px solid #0000ff !important;
+    outline-offset: 2px !important;
+    box-shadow: 0 0 0 3px #0000ff !important;
+  }
+  
+  .btn-danger:focus {
+    outline-color: #ff0000 !important;
+    box-shadow: 0 0 0 3px #ff0000 !important;
+  }
+  
+  .btn-success:focus {
+    outline-color: #008000 !important;
+    box-shadow: 0 0 0 3px #008000 !important;
+  }
+  
+  /* Remove subtle styling */
+  .card, .modal, .dropdown, .popover {
+    border: 2px solid #000000 !important;
+    box-shadow: none !important;
+    background-color: #ffffff !important;
+  }
+  
+  /* High contrast links */
+  a, .link {
+    color: #0000ff !important;
+    text-decoration: underline !important;
+    font-weight: bold !important;
+  }
+  
+  a:visited {
+    color: #800080 !important;
+  }
+  
+  a:hover, a:focus {
+    background-color: #ffff00 !important;
+    color: #000000 !important;
+    outline: 2px solid #000000 !important;
+  }
+  
+  /* High contrast form elements */
+  input:focus, textarea:focus, select:focus {
+    border-color: #0000ff !important;
+    box-shadow: 0 0 0 3px #0000ff !important;
+  }
+  
+  input:invalid, textarea:invalid {
+    border-color: #ff0000 !important;
+    box-shadow: 0 0 0 3px #ff0000 !important;
+  }
+  
+  /* High contrast navigation */
+  .nav, .navbar, .navigation {
+    background-color: #ffffff !important;
+    border: 2px solid #000000 !important;
+  }
+  
+  .nav-link, .navbar-nav .nav-link {
+    color: #000000 !important;
+    font-weight: bold !important;
+  }
+  
+  .nav-link:hover, .nav-link:focus {
+    background-color: #ffff00 !important;
+    color: #000000 !important;
+  }
+  
+  .nav-link.active {
+    background-color: #0000ff !important;
+    color: #ffffff !important;
+  }
+  
+  /* High contrast tables */
+  table, .table {
+    border: 2px solid #000000 !important;
+  }
+  
+  th, td, .table th, .table td {
+    border: 1px solid #000000 !important;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+  }
+  
+  th, .table th {
+    background-color: #f0f0f0 !important;
+    font-weight: bold !important;
+  }
+  
+  tr:hover, .table tr:hover {
+    background-color: #ffff00 !important;
+    color: #000000 !important;
+  }
+  
+  /* High contrast badges and labels */
+  .badge, .label, .tag {
+    border: 2px solid #000000 !important;
+    font-weight: bold !important;
+  }
+  
+  .badge-primary {
+    background-color: #0000ff !important;
+    color: #ffffff !important;
+  }
+  
+  .badge-success {
+    background-color: #008000 !important;
+    color: #ffffff !important;
+  }
+  
+  .badge-warning {
+    background-color: #ff8c00 !important;
+    color: #000000 !important;
+  }
+  
+  .badge-danger {
+    background-color: #ff0000 !important;
+    color: #ffffff !important;
+  }
+  
+  /* High contrast alerts */
+  .alert {
+    border: 3px solid #000000 !important;
+    font-weight: bold !important;
+  }
+  
+  .alert-success {
+    background-color: #e6ffe6 !important;
+    color: #004400 !important;
+    border-color: #008000 !important;
+  }
+  
+  .alert-warning {
+    background-color: #fff4e6 !important;
+    color: #cc5500 !important;
+    border-color: #ff8c00 !important;
+  }
+  
+  .alert-danger {
+    background-color: #ffe6e6 !important;
+    color: #990000 !important;
+    border-color: #ff0000 !important;
+  }
+  
+  .alert-info {
+    background-color: #e6e6ff !important;
+    color: #000099 !important;
+    border-color: #0000ff !important;
+  }
+}
+
+/* ===== HIGH CONTRAST DARK MODE ===== */
+[data-theme="high-contrast-dark"] {
+  /* High contrast dark background colors */
+  --color-bg-primary: #000000;
+  --color-bg-secondary: #000000;
+  --color-bg-tertiary: #1a1a1a;
+  --color-bg-quaternary: #333333;
+  
+  /* High contrast dark text colors */
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #ffffff;
+  --color-text-muted: #cccccc;
+  --color-text-inverse: #000000;
+  --color-text-disabled: #999999;
+  
+  /* High contrast dark border colors */
+  --color-border-light: #ffffff;
+  --color-border-medium: #ffffff;
+  --color-border-strong: #ffffff;
+  --color-border-focus: #00ffff;
+  
+  /* High contrast dark brand colors */
+  --color-primary: #00ffff;
+  --color-primary-hover: #00cccc;
+  --color-primary-active: #009999;
+  --color-primary-light: #003333;
+  --color-primary-dark: #66ffff;
+  
+  /* High contrast dark semantic colors */
+  --color-success: #00ff00;
+  --color-success-hover: #00cc00;
+  --color-success-light: #003300;
+  --color-success-dark: #66ff66;
+  
+  --color-warning: #ffff00;
+  --color-warning-hover: #cccc00;
+  --color-warning-light: #333300;
+  --color-warning-dark: #ffff66;
+  
+  --color-error: #ff0000;
+  --color-error-hover: #cc0000;
+  --color-error-light: #330000;
+  --color-error-dark: #ff6666;
+  
+  --color-info: #00ffff;
+  --color-info-hover: #00cccc;
+  --color-info-light: #003333;
+  --color-info-dark: #66ffff;
+  
+  /* High contrast dark component colors */
+  --nav-bg: #000000;
+  --nav-border: #ffffff;
+  --nav-text: #ffffff;
+  --nav-text-muted: #cccccc;
+  --nav-link-hover-bg: #333333;
+  --nav-link-active-bg: #003333;
+  --nav-link-active-text: #00ffff;
+  
+  --card-bg: #000000;
+  --card-border: #ffffff;
+  --card-shadow: none;
+  --card-shadow-hover: none;
+  
+  --input-bg: #000000;
+  --input-border: #ffffff;
+  --input-border-focus: #00ffff;
+  --input-text: #ffffff;
+  --input-placeholder: #999999;
+  --input-disabled-bg: #1a1a1a;
+  --input-disabled-text: #999999;
+  
+  --btn-primary-bg: #00ffff;
+  --btn-primary-hover-bg: #00cccc;
+  --btn-primary-text: #000000;
+  --btn-primary-border: #00ffff;
+  
+  --btn-secondary-bg: #000000;
+  --btn-secondary-hover-bg: #333333;
+  --btn-secondary-text: #ffffff;
+  --btn-secondary-border: #ffffff;
+  
+  --btn-danger-bg: #ff0000;
+  --btn-danger-hover-bg: #cc0000;
+  --btn-danger-text: #ffffff;
+  --btn-danger-border: #ff0000;
+  
+  --table-bg: #000000;
+  --table-border: #ffffff;
+  --table-header-bg: #1a1a1a;
+  --table-header-text: #ffffff;
+  --table-row-hover-bg: #333333;
+  --table-stripe-bg: #1a1a1a;
+  
+  --modal-bg: #000000;
+  --modal-border: #ffffff;
+  --modal-shadow: none;
+  --modal-overlay-bg: rgba(255, 255, 255, 0.2);
+  
+  --tooltip-bg: #ffffff;
+  --tooltip-text: #000000;
+  --tooltip-shadow: none;
+  
+  --code-bg: #1a1a1a;
+  --code-text: #ffffff;
+  --code-border: #ffffff;
+  
+  /* Enhanced focus indicators */
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 2px;
+  --focus-ring-color: #00ffff;
+  --focus-ring-opacity: 1;
+  
+  /* High contrast dark shadows (disabled) */
+  --shadow-xs: none;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --shadow-xl: none;
+  --shadow-2xl: none;
+  --shadow-focus: 0 0 0 3px #00ffff;
+  --shadow-focus-error: 0 0 0 3px #ff0000;
+  --shadow-focus-success: 0 0 0 3px #00ff00;
+}
+
+[data-theme="high-contrast-dark"] {
+  /* Force borders on all interactive elements */
+  button, .btn, input, textarea, select, .form-control {
+    border: 2px solid #ffffff !important;
+    background-color: #000000 !important;
+    color: #ffffff !important;
+  }
+  
+  .btn-primary {
+    background-color: #00ffff !important;
+    color: #000000 !important;
+    border-color: #00ffff !important;
+  }
+  
+  .btn-danger {
+    background-color: #ff0000 !important;
+    color: #ffffff !important;
+    border-color: #ff0000 !important;
+  }
+  
+  .btn-success {
+    background-color: #00ff00 !important;
+    color: #000000 !important;
+    border-color: #00ff00 !important;
+  }
+  
+  /* Enhanced focus indicators */
+  *:focus, *:focus-visible {
+    outline: 3px solid #00ffff !important;
+    outline-offset: 2px !important;
+    box-shadow: 0 0 0 3px #00ffff !important;
+  }
+  
+  .btn-danger:focus {
+    outline-color: #ff0000 !important;
+    box-shadow: 0 0 0 3px #ff0000 !important;
+  }
+  
+  .btn-success:focus {
+    outline-color: #00ff00 !important;
+    box-shadow: 0 0 0 3px #00ff00 !important;
+  }
+  
+  /* Remove subtle styling */
+  .card, .modal, .dropdown, .popover {
+    border: 2px solid #ffffff !important;
+    box-shadow: none !important;
+    background-color: #000000 !important;
+    color: #ffffff !important;
+  }
+  
+  /* High contrast dark links */
+  a, .link {
+    color: #00ffff !important;
+    text-decoration: underline !important;
+    font-weight: bold !important;
+  }
+  
+  a:visited {
+    color: #ff00ff !important;
+  }
+  
+  a:hover, a:focus {
+    background-color: #ffff00 !important;
+    color: #000000 !important;
+    outline: 2px solid #ffffff !important;
+  }
+  
+  /* High contrast dark form elements */
+  input:focus, textarea:focus, select:focus {
+    border-color: #00ffff !important;
+    box-shadow: 0 0 0 3px #00ffff !important;
+  }
+  
+  input:invalid, textarea:invalid {
+    border-color: #ff0000 !important;
+    box-shadow: 0 0 0 3px #ff0000 !important;
+  }
+  
+  /* High contrast dark navigation */
+  .nav, .navbar, .navigation {
+    background-color: #000000 !important;
+    border: 2px solid #ffffff !important;
+  }
+  
+  .nav-link, .navbar-nav .nav-link {
+    color: #ffffff !important;
+    font-weight: bold !important;
+  }
+  
+  .nav-link:hover, .nav-link:focus {
+    background-color: #ffff00 !important;
+    color: #000000 !important;
+  }
+  
+  .nav-link.active {
+    background-color: #00ffff !important;
+    color: #000000 !important;
+  }
+  
+  /* High contrast dark tables */
+  table, .table {
+    border: 2px solid #ffffff !important;
+    background-color: #000000 !important;
+  }
+  
+  th, td, .table th, .table td {
+    border: 1px solid #ffffff !important;
+    background-color: #000000 !important;
+    color: #ffffff !important;
+  }
+  
+  th, .table th {
+    background-color: #1a1a1a !important;
+    font-weight: bold !important;
+  }
+  
+  tr:hover, .table tr:hover {
+    background-color: #ffff00 !important;
+    color: #000000 !important;
+  }
+  
+  /* High contrast dark badges and labels */
+  .badge, .label, .tag {
+    border: 2px solid #ffffff !important;
+    font-weight: bold !important;
+  }
+  
+  .badge-primary {
+    background-color: #00ffff !important;
+    color: #000000 !important;
+  }
+  
+  .badge-success {
+    background-color: #00ff00 !important;
+    color: #000000 !important;
+  }
+  
+  .badge-warning {
+    background-color: #ffff00 !important;
+    color: #000000 !important;
+  }
+  
+  .badge-danger {
+    background-color: #ff0000 !important;
+    color: #ffffff !important;
+  }
+  
+  /* High contrast dark alerts */
+  .alert {
+    border: 3px solid #ffffff !important;
+    font-weight: bold !important;
+  }
+  
+  .alert-success {
+    background-color: #003300 !important;
+    color: #66ff66 !important;
+    border-color: #00ff00 !important;
+  }
+  
+  .alert-warning {
+    background-color: #333300 !important;
+    color: #ffff66 !important;
+    border-color: #ffff00 !important;
+  }
+  
+  .alert-danger {
+    background-color: #330000 !important;
+    color: #ff6666 !important;
+    border-color: #ff0000 !important;
+  }
+  
+  .alert-info {
+    background-color: #003333 !important;
+    color: #66ffff !important;
+    border-color: #00ffff !important;
+  }
+}
+
+/* ===== ACCESSIBILITY ENHANCEMENTS ===== */
+
+/* Ensure high contrast mode works with system preferences */
+@media (prefers-contrast: high) and (prefers-color-scheme: dark) {
+  :root {
+    /* Apply high contrast dark theme automatically */
+    --color-bg-primary: #000000;
+    --color-text-primary: #ffffff;
+    --color-border-light: #ffffff;
+    --focus-ring-color: #00ffff;
+  }
+}
+
+/* Enhanced keyboard navigation indicators */
+@media (prefers-contrast: high) {
+  .keyboard-navigation *:focus {
+    outline: 4px solid var(--focus-ring-color) !important;
+    outline-offset: 3px !important;
+  }
+}
+
+/* Reduced motion support for high contrast */
+@media (prefers-reduced-motion: reduce) and (prefers-contrast: high) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Print styles for high contrast */
+@media print and (prefers-contrast: high) {
+  * {
+    background: white !important;
+    color: black !important;
+    border-color: black !important;
+    box-shadow: none !important;
+  }
+}

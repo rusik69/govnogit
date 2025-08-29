@@ -1,0 +1,68 @@
+{{template "base.html" .}}
+
+{{define "title"}}Repositories - Govnogit{{end}}
+
+{{define "content"}}
+<div class="page-header">
+    <div class="page-header-content">
+        <h1 class="page-title">Your Repositories</h1>
+        <a href="/repositories/new" class="btn btn-primary" aria-label="Create a new repository">
+            <span class="btn-icon" aria-hidden="true">+</span>
+            New Repository
+        </a>
+    </div>
+</div>
+
+<div class="repositories-container" role="main" aria-label="Repository listing">
+    {{if .Repositories}}
+        <div class="repositories-grid" role="grid" aria-label="Your repositories" aria-rowcount="{{len .Repositories}}">
+            {{range $index, $repo := .Repositories}}
+            <article class="repository-card" role="gridcell" aria-rowindex="{{add $index 1}}" tabindex="0" 
+                     aria-labelledby="repo-name-{{.ID}}" aria-describedby="repo-desc-{{.ID}}">
+                <div class="repo-header">
+                    <h3 id="repo-name-{{.ID}}" class="repo-name">
+                        <a href="/repositories/{{.ID}}" aria-label="View repository {{.Name}}">{{.Name}}</a>
+                    </h3>
+                    <span class="repo-visibility" aria-label="Repository visibility">
+                        <span aria-hidden="true">📁</span> Private
+                    </span>
+                </div>
+                
+                <p id="repo-desc-{{.ID}}" class="repo-description">
+                    {{if .Description}}{{.Description}}{{else}}<em>No description provided</em>{{end}}
+                </p>
+                
+                <div class="repo-meta" role="group" aria-label="Repository metadata">
+                    <span class="repo-created" aria-label="Creation date">
+                        <time datetime="{{.CreatedAt.Format "2006-01-02"}}">
+                            Created {{.CreatedAt.Format "Jan 2, 2006"}}
+                        </time>
+                    </span>
+                    <span class="repo-updated" aria-label="Last updated">
+                        <time datetime="{{.UpdatedAt.Format "2006-01-02"}}">
+                            Updated {{.UpdatedAt.Format "Jan 2, 2006"}}
+                        </time>
+                    </span>
+                </div>
+                
+                <div class="repo-actions" role="group" aria-label="Repository actions">
+                    <a href="/repositories/{{.ID}}" class="btn btn-secondary btn-sm" 
+                       aria-label="View repository {{.Name}}">View</a>
+                    <a href="/repositories/{{.ID}}/settings" class="btn btn-outline btn-sm" 
+                       aria-label="Settings for repository {{.Name}}">Settings</a>
+                </div>
+            </article>
+            {{end}}
+        </div>
+    {{else}}
+        <div class="empty-state" role="region" aria-label="No repositories found">
+            <div class="empty-icon" aria-hidden="true">📂</div>
+            <h2>No repositories yet</h2>
+            <p>Create your first repository to get started with Govnogit.</p>
+            <a href="/repositories/new" class="btn btn-primary" aria-label="Create your first repository">
+                Create Repository
+            </a>
+        </div>
+    {{end}}
+</div>
+{{end}}

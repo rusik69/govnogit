@@ -1,0 +1,477 @@
+/**
+ * Mobile Theme System Optimizations
+ * Provides mobile-specific enhancements for the theme system
+ */
+
+/* ===== MOBILE THEME TOGGLE OPTIMIZATIONS ===== */
+
+/* Enhanced touch targets for mobile devices */
+@media (hover: none) and (pointer: coarse) {
+  .theme-toggle {
+    /* Ensure minimum 44px touch target on mobile */
+    min-width: 48px;
+    min-height: 48px;
+    padding: 0.75rem;
+    
+    /* Improve tap response */
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    user-select: none;
+    
+    /* Prevent zoom on double-tap */
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+  }
+  
+  .theme-toggle--small {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0.625rem;
+  }
+  
+  .theme-toggle--large {
+    min-width: 56px;
+    min-height: 56px;
+    padding: 0.875rem;
+  }
+  
+  /* High contrast toggle mobile optimizations */
+  .high-contrast-toggle {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0.625rem;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  
+  .high-contrast-toggle--small {
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0.5rem;
+  }
+  
+  .high-contrast-toggle--large {
+    min-width: 48px;
+    min-height: 48px;
+    padding: 0.75rem;
+  }
+}
+
+/* ===== MOBILE VIEWPORT OPTIMIZATIONS ===== */
+
+/* Small mobile devices (320px - 480px) */
+@media screen and (max-width: 480px) {
+  .theme-toggle-container {
+    gap: 0.25rem;
+  }
+  
+  .theme-toggle__label,
+  .high-contrast-toggle__label {
+    display: none; /* Hide labels on small screens */
+  }
+  
+  /* Ensure theme toggle is always visible */
+  .theme-toggle {
+    position: relative;
+    z-index: 10;
+  }
+  
+  /* Optimize for portrait orientation */
+  .theme-toggle-container {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+/* Medium mobile devices (481px - 768px) */
+@media screen and (min-width: 481px) and (max-width: 768px) {
+  .theme-toggle-container {
+    gap: 0.375rem;
+  }
+  
+  /* Show abbreviated labels on medium screens */
+  .theme-toggle__label {
+    display: none;
+  }
+  
+  .high-contrast-toggle__label {
+    display: inline;
+    font-size: 0.625rem;
+  }
+}
+
+/* Tablet devices (769px - 1024px) */
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+  .theme-toggle-container {
+    gap: 0.5rem;
+  }
+  
+  /* Show full labels on tablets */
+  .theme-toggle__label,
+  .high-contrast-toggle__label {
+    display: inline;
+  }
+  
+  .theme-toggle {
+    min-width: 52px;
+    min-height: 52px;
+  }
+}
+
+/* ===== ORIENTATION HANDLING ===== */
+
+/* Portrait orientation optimizations */
+@media screen and (orientation: portrait) {
+  .theme-toggle-container {
+    flex-direction: row;
+    justify-content: center;
+  }
+  
+  /* Compact layout for portrait */
+  .theme-toggle {
+    border-radius: 0.375rem;
+  }
+  
+  .high-contrast-toggle {
+    border-radius: 0.25rem;
+  }
+}
+
+/* Landscape orientation optimizations */
+@media screen and (orientation: landscape) and (max-height: 500px) {
+  .theme-toggle-container {
+    gap: 0.25rem;
+  }
+  
+  .theme-toggle,
+  .high-contrast-toggle {
+    padding: 0.5rem;
+  }
+  
+  /* Hide labels in landscape on small screens */
+  .theme-toggle__label,
+  .high-contrast-toggle__label {
+    display: none;
+  }
+}
+
+/* ===== MOBILE BROWSER SPECIFIC OPTIMIZATIONS ===== */
+
+/* iOS Safari specific optimizations */
+@supports (-webkit-touch-callout: none) {
+  .theme-toggle,
+  .high-contrast-toggle {
+    /* Prevent iOS zoom on input focus */
+    font-size: 16px;
+    
+    /* Improve iOS tap response */
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+  }
+  
+  /* iOS dark mode detection support */
+  @media (prefers-color-scheme: dark) {
+    .theme-toggle {
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+  }
+}
+
+/* Android Chrome specific optimizations */
+@media screen and (-webkit-min-device-pixel-ratio: 1) {
+  .theme-toggle,
+  .high-contrast-toggle {
+    /* Improve Android tap response */
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
+    outline: none;
+  }
+}
+
+/* ===== ACCESSIBILITY ENHANCEMENTS FOR MOBILE ===== */
+
+/* High contrast mode on mobile */
+@media (prefers-contrast: high) {
+  .theme-toggle,
+  .high-contrast-toggle {
+    border-width: 3px;
+    font-weight: bold;
+  }
+  
+  .theme-toggle:focus,
+  .high-contrast-toggle:focus {
+    outline-width: 4px;
+    outline-offset: 2px;
+  }
+}
+
+/* Reduced motion on mobile */
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle,
+  .high-contrast-toggle,
+  .theme-icon,
+  .contrast-icon {
+    transition: none;
+    animation: none;
+  }
+  
+  .theme-toggle:hover,
+  .high-contrast-toggle:hover {
+    transform: none;
+  }
+}
+
+/* Large text support */
+@media (prefers-reduced-motion: no-preference) {
+  .theme-toggle,
+  .high-contrast-toggle {
+    transition: all 0.2s ease;
+  }
+}
+
+/* ===== MOBILE PERFORMANCE OPTIMIZATIONS ===== */
+
+/* GPU acceleration for smooth animations */
+.theme-toggle,
+.high-contrast-toggle {
+  will-change: transform, background-color, border-color;
+  transform: translateZ(0); /* Force GPU layer */
+}
+
+/* Optimize for mobile rendering */
+.theme-icon,
+.contrast-icon {
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* ===== MOBILE THEME PERSISTENCE INDICATORS ===== */
+
+/* Visual feedback for theme changes on mobile */
+.theme-toggle--changing {
+  position: relative;
+}
+
+.theme-toggle--changing::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border: 2px solid var(--color-accent-primary);
+  border-radius: inherit;
+  opacity: 0.6;
+  animation: mobile-theme-pulse 1s ease-in-out;
+}
+
+@keyframes mobile-theme-pulse {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.3;
+    transform: scale(1.05);
+  }
+}
+
+/* Disable animation on reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle--changing::after {
+    animation: none;
+    opacity: 0.6;
+  }
+}
+
+/* ===== MOBILE NETWORK CONDITION OPTIMIZATIONS ===== */
+
+/* Offline indicator for theme toggle */
+.theme-toggle--offline {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.theme-toggle--offline::before {
+  content: '⚠';
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 16px;
+  height: 16px;
+  background: var(--color-warning);
+  color: var(--color-text-inverse);
+  border-radius: 50%;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+/* ===== MOBILE GESTURE SUPPORT ===== */
+
+/* Prevent text selection during gestures */
+.theme-toggle-container {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Improve gesture recognition */
+.theme-toggle,
+.high-contrast-toggle {
+  touch-action: manipulation;
+  -ms-touch-action: manipulation;
+}
+
+/* ===== MOBILE KEYBOARD NAVIGATION ===== */
+
+/* Enhanced focus indicators for mobile keyboards */
+@media (hover: none) {
+  .theme-toggle:focus-visible,
+  .high-contrast-toggle:focus-visible {
+    outline: 3px solid var(--color-accent-primary);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px rgba(59, 130, 246, 0.2);
+  }
+}
+
+/* ===== MOBILE THEME SYSTEM INTEGRATION ===== */
+
+/* Ensure theme changes are immediate on mobile */
+[data-theme] .theme-toggle,
+[data-theme] .high-contrast-toggle {
+  transition-duration: 0.1s; /* Faster transitions on mobile */
+}
+
+/* Mobile-specific theme variable overrides */
+@media (max-width: 768px) {
+  :root {
+    /* Slightly larger touch targets */
+    --mobile-touch-target: 48px;
+    --mobile-touch-target-small: 44px;
+    
+    /* Optimized spacing for mobile */
+    --mobile-spacing-xs: 0.25rem;
+    --mobile-spacing-sm: 0.375rem;
+    --mobile-spacing-md: 0.5rem;
+  }
+}
+
+/* ===== MOBILE PWA OPTIMIZATIONS ===== */
+
+/* PWA theme-color meta tag support */
+@media (prefers-color-scheme: light) {
+  :root {
+    --pwa-theme-color: var(--color-bg-primary);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --pwa-theme-color: var(--color-bg-primary);
+  }
+}
+
+/* Mobile app-like appearance */
+.theme-toggle-container {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* ===== MOBILE DEBUGGING HELPERS ===== */
+
+/* Debug mode for mobile theme testing */
+.theme-debug .theme-toggle {
+  border: 2px dashed red !important;
+}
+
+.theme-debug .theme-toggle::after {
+  content: attr(aria-label);
+  position: absolute;
+  bottom: -20px;
+  left: 0;
+  font-size: 10px;
+  color: red;
+  white-space: nowrap;
+}
+
+/* ===== MOBILE THEME LOADING STATES ===== */
+
+/* Loading skeleton for theme toggle */
+.theme-toggle-skeleton {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(90deg, 
+    var(--color-bg-secondary) 25%, 
+    var(--color-bg-tertiary) 50%, 
+    var(--color-bg-secondary) 75%
+  );
+  background-size: 200% 100%;
+  animation: mobile-skeleton-loading 1.5s infinite;
+  border-radius: 0.5rem;
+}
+
+@keyframes mobile-skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle-skeleton {
+    animation: none;
+    background: var(--color-bg-secondary);
+  }
+}
+
+/* ===== MOBILE THEME SYSTEM ERROR STATES ===== */
+
+/* Error state for theme toggle */
+.theme-toggle--error {
+  border-color: var(--color-error);
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.theme-toggle--error:hover {
+  background: rgba(239, 68, 68, 0.2);
+}
+
+/* Error message for mobile */
+.theme-error-message {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+  background: var(--color-error);
+  color: var(--color-text-inverse);
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  text-align: center;
+  z-index: 1000;
+  animation: mobile-error-slide-up 0.3s ease-out;
+}
+
+@keyframes mobile-error-slide-up {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-error-message {
+    animation: none;
+  }
+}

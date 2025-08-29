@@ -1,0 +1,455 @@
+/**
+ * Dark Theme
+ * 
+ * This file defines the dark theme color overrides for the Govnogit application.
+ * It provides comprehensive dark mode styling with proper contrast and accessibility.
+ */
+
+[data-theme="dark"] {
+  /* ===== DARK THEME COLOR OVERRIDES ===== */
+  
+  /* Background Colors */
+  --color-bg-primary: #0f172a;
+  --color-bg-secondary: #1e293b;
+  --color-bg-tertiary: #334155;
+  --color-bg-quaternary: #475569;
+  
+  /* Text Colors */
+  --color-text-primary: #f8fafc;
+  --color-text-secondary: #cbd5e1;
+  --color-text-muted: #94a3b8;
+  --color-text-inverse: #1e293b;
+  --color-text-disabled: #64748b;
+  
+  /* Border Colors */
+  --color-border-light: #334155;
+  --color-border-medium: #475569;
+  --color-border-strong: #64748b;
+  
+  /* Brand Colors - Adjusted for dark theme */
+  --color-primary: #60a5fa;
+  --color-primary-hover: #3b82f6;
+  --color-primary-active: #2563eb;
+  --color-primary-light: #1e3a8a;
+  --color-primary-dark: #93c5fd;
+  
+  /* Semantic Colors - Dark theme variants */
+  --color-success: #34d399;
+  --color-success-hover: #10b981;
+  --color-success-light: #064e3b;
+  --color-success-dark: #6ee7b7;
+  
+  --color-warning: #fbbf24;
+  --color-warning-hover: #f59e0b;
+  --color-warning-light: #78350f;
+  --color-warning-dark: #fcd34d;
+  
+  --color-error: #f87171;
+  --color-error-hover: #ef4444;
+  --color-error-light: #7f1d1d;
+  --color-error-dark: #fca5a5;
+  
+  --color-info: #22d3ee;
+  --color-info-hover: #06b6d4;
+  --color-info-light: #164e63;
+  --color-info-dark: #67e8f9;
+  
+  /* ===== COMPONENT-SPECIFIC DARK THEME COLORS ===== */
+  
+  /* Navigation Dark Theme */
+  --nav-bg: #1e293b;
+  --nav-border: #334155;
+  --nav-text: #f8fafc;
+  --nav-text-muted: #cbd5e1;
+  --nav-link-hover-bg: #334155;
+  --nav-link-active-bg: #1e3a8a;
+  --nav-link-active-text: #93c5fd;
+  
+  /* Cards Dark Theme */
+  --card-bg: #1e293b;
+  --card-border: #334155;
+  --card-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.3), 0 1px 2px -1px rgb(0 0 0 / 0.3);
+  --card-shadow-hover: 0 4px 6px -1px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.4);
+  
+  /* Forms Dark Theme */
+  --input-bg: #334155;
+  --input-border: #475569;
+  --input-border-focus: #60a5fa;
+  --input-text: #f8fafc;
+  --input-placeholder: #94a3b8;
+  --input-disabled-bg: #1e293b;
+  --input-disabled-text: #64748b;
+  
+  /* Buttons Dark Theme */
+  --btn-primary-bg: #60a5fa;
+  --btn-primary-hover-bg: #3b82f6;
+  --btn-primary-text: #1e293b;
+  --btn-primary-border: #60a5fa;
+  
+  --btn-secondary-bg: #334155;
+  --btn-secondary-hover-bg: #475569;
+  --btn-secondary-text: #f8fafc;
+  --btn-secondary-border: #475569;
+  
+  --btn-danger-bg: #f87171;
+  --btn-danger-hover-bg: #ef4444;
+  --btn-danger-text: #1e293b;
+  --btn-danger-border: #f87171;
+  
+  /* Tables Dark Theme */
+  --table-bg: #1e293b;
+  --table-border: #334155;
+  --table-header-bg: #334155;
+  --table-header-text: #f8fafc;
+  --table-row-hover-bg: #334155;
+  --table-stripe-bg: #0f172a;
+  
+  /* Modals Dark Theme */
+  --modal-bg: #1e293b;
+  --modal-border: #334155;
+  --modal-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.5), 0 8px 10px -6px rgb(0 0 0 / 0.5);
+  --modal-overlay-bg: rgb(0 0 0 / 0.7);
+  
+  /* Tooltips Dark Theme */
+  --tooltip-bg: #f8fafc;
+  --tooltip-text: #1e293b;
+  --tooltip-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.4);
+  
+  /* Code/Syntax Dark Theme */
+  --code-bg: #0f172a;
+  --code-text: #f8fafc;
+  --code-border: #334155;
+  --syntax-comment: #94a3b8;
+  --syntax-keyword: #a78bfa;
+  --syntax-string: #34d399;
+  --syntax-number: #f87171;
+  --syntax-function: #60a5fa;
+  
+  /* Repository-specific Dark Theme */
+  --repo-card-bg: #1e293b;
+  --repo-card-border: #334155;
+  --repo-card-hover-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.4);
+  --repo-meta-text: #cbd5e1;
+  --repo-language-bg: #334155;
+  --repo-language-text: #cbd5e1;
+  
+  /* File Browser Dark Theme */
+  --file-item-bg: transparent;
+  --file-item-hover-bg: #334155;
+  --file-item-border: #334155;
+  --file-icon-color: #cbd5e1;
+  --file-name-color: #f8fafc;
+  --file-meta-color: #94a3b8;
+  
+  /* Diff Viewer Dark Theme */
+  --diff-added-bg: #064e3b;
+  --diff-added-border: #34d399;
+  --diff-removed-bg: #7f1d1d;
+  --diff-removed-border: #f87171;
+  --diff-line-number-bg: #334155;
+  --diff-line-number-text: #cbd5e1;
+  --diff-line-number-border: #475569;
+  
+  /* Commit History Dark Theme */
+  --commit-item-bg: #1e293b;
+  --commit-item-border: #334155;
+  --commit-item-hover-bg: #334155;
+  --commit-hash-bg: #334155;
+  --commit-hash-text: #cbd5e1;
+  --commit-message-text: #f8fafc;
+  --commit-meta-text: #94a3b8;
+  
+  /* Status Indicators Dark Theme */
+  --status-online-color: #34d399;
+  --status-offline-color: #94a3b8;
+  --status-busy-color: #fbbf24;
+  --status-away-color: #a78bfa;
+  
+  /* Badge Colors Dark Theme */
+  --badge-primary-bg: #1e3a8a;
+  --badge-primary-text: #93c5fd;
+  --badge-secondary-bg: #334155;
+  --badge-secondary-text: #cbd5e1;
+  --badge-success-bg: #064e3b;
+  --badge-success-text: #6ee7b7;
+  --badge-warning-bg: #78350f;
+  --badge-warning-text: #fcd34d;
+  --badge-error-bg: #7f1d1d;
+  --badge-error-text: #fca5a5;
+  
+  /* Loading States Dark Theme */
+  --loading-bg: rgba(15, 23, 42, 0.8);
+  --loading-spinner-color: #60a5fa;
+  --loading-text-color: #cbd5e1;
+  
+  /* Dropdown Dark Theme */
+  --dropdown-bg: #1e293b;
+  --dropdown-border: #334155;
+  --dropdown-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.4);
+  --dropdown-item-hover-bg: #334155;
+  --dropdown-item-text: #f8fafc;
+  
+  /* Sidebar Dark Theme */
+  --sidebar-bg: #1e293b;
+  --sidebar-border: #334155;
+  --sidebar-item-hover-bg: #334155;
+  --sidebar-item-active-bg: #1e3a8a;
+  --sidebar-item-text: #cbd5e1;
+  --sidebar-item-active-text: #93c5fd;
+  
+  /* Search Dark Theme */
+  --search-bg: #334155;
+  --search-border: #475569;
+  --search-focus-border: #60a5fa;
+  --search-placeholder: #94a3b8;
+  --search-results-bg: #1e293b;
+  --search-results-border: #334155;
+  --search-highlight-bg: #78350f;
+  --search-highlight-text: #fcd34d;
+  
+  /* ===== DARK THEME SHADOWS ===== */
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.4);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.4), 0 4px 6px -4px rgb(0 0 0 / 0.4);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.5), 0 8px 10px -6px rgb(0 0 0 / 0.5);
+  --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.6);
+  
+  /* Focus Shadows Dark Theme */
+  --shadow-focus: 0 0 0 3px rgb(96 165 250 / 0.2);
+  --shadow-focus-error: 0 0 0 3px rgb(248 113 113 / 0.2);
+  --shadow-focus-success: 0 0 0 3px rgb(52 211 153 / 0.2);
+}
+
+/* ===== DARK THEME SPECIFIC ADJUSTMENTS ===== */
+
+/* Ensure proper color scheme */
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* Dark theme focus states */
+[data-theme="dark"] *:focus {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Dark theme button focus */
+[data-theme="dark"] .btn:focus {
+  box-shadow: var(--shadow-focus);
+}
+
+[data-theme="dark"] .btn-danger:focus {
+  box-shadow: var(--shadow-focus-error);
+}
+
+[data-theme="dark"] .btn-success:focus {
+  box-shadow: var(--shadow-focus-success);
+}
+
+/* Dark theme form focus */
+[data-theme="dark"] input:focus,
+[data-theme="dark"] textarea:focus,
+[data-theme="dark"] select:focus {
+  border-color: var(--input-border-focus);
+  box-shadow: var(--shadow-focus);
+}
+
+/* Dark theme scrollbar styling */
+[data-theme="dark"] ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-track {
+  background: var(--color-bg-secondary);
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: var(--color-border-medium);
+  border-radius: var(--radius-full);
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+  background: var(--color-border-strong);
+}
+
+/* Dark theme selection */
+[data-theme="dark"] ::selection {
+  background: var(--color-primary-light);
+  color: var(--color-primary-dark);
+}
+
+/* Dark theme code blocks */
+[data-theme="dark"] pre,
+[data-theme="dark"] code {
+  background: var(--code-bg);
+  color: var(--code-text);
+  border: 1px solid var(--code-border);
+}
+
+/* Dark theme syntax highlighting */
+[data-theme="dark"] .hljs-comment {
+  color: var(--syntax-comment);
+}
+
+[data-theme="dark"] .hljs-keyword {
+  color: var(--syntax-keyword);
+}
+
+[data-theme="dark"] .hljs-string {
+  color: var(--syntax-string);
+}
+
+[data-theme="dark"] .hljs-number {
+  color: var(--syntax-number);
+}
+
+[data-theme="dark"] .hljs-function {
+  color: var(--syntax-function);
+}
+
+/* Dark theme image adjustments */
+[data-theme="dark"] img {
+  opacity: 0.9;
+}
+
+[data-theme="dark"] img:hover {
+  opacity: 1;
+}
+
+/* Dark theme logo/brand adjustments */
+[data-theme="dark"] .logo,
+[data-theme="dark"] .brand-image {
+  filter: brightness(0.9) contrast(1.1);
+}
+
+/* Dark theme link adjustments */
+[data-theme="dark"] a {
+  color: var(--color-primary);
+}
+
+[data-theme="dark"] a:hover {
+  color: var(--color-primary-hover);
+}
+
+[data-theme="dark"] a:visited {
+  color: var(--color-primary-dark);
+}
+
+/* ===== DARK THEME RESPONSIVE ADJUSTMENTS ===== */
+
+/* Mobile dark theme adjustments */
+@media (max-width: 768px) {
+  [data-theme="dark"] {
+    --card-shadow: var(--shadow-sm);
+    --card-shadow-hover: var(--shadow-md);
+  }
+}
+
+/* High contrast dark theme */
+@media (prefers-contrast: high) {
+  [data-theme="dark"] {
+    --color-bg-primary: #000000;
+    --color-bg-secondary: #1a1a1a;
+    --color-text-primary: #ffffff;
+    --color-border-light: #ffffff;
+    --color-border-medium: #ffffff;
+    --focus-ring-width: 3px;
+  }
+}
+
+/* Dark theme print fallback */
+@media print {
+  [data-theme="dark"] {
+    --color-bg-primary: #ffffff;
+    --color-bg-secondary: #ffffff;
+    --color-text-primary: #000000;
+    --color-text-secondary: #000000;
+    --card-shadow: none;
+    --modal-shadow: none;
+    --dropdown-shadow: none;
+  }
+}
+
+/* ===== DARK THEME ACCESSIBILITY ENHANCEMENTS ===== */
+
+/* Ensure sufficient contrast for interactive elements */
+[data-theme="dark"] button,
+[data-theme="dark"] .btn {
+  border: 1px solid var(--color-border-medium);
+}
+
+[data-theme="dark"] button:hover,
+[data-theme="dark"] .btn:hover {
+  border-color: var(--color-border-strong);
+}
+
+/* Enhanced focus indicators for dark theme */
+[data-theme="dark"] .focus-visible,
+[data-theme="dark"] *:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgb(96 165 250 / 0.2);
+}
+
+/* Dark theme form validation states */
+[data-theme="dark"] .form-input.error,
+[data-theme="dark"] .form-input:invalid {
+  border-color: var(--color-error);
+  box-shadow: var(--shadow-focus-error);
+}
+
+[data-theme="dark"] .form-input.success,
+[data-theme="dark"] .form-input:valid {
+  border-color: var(--color-success);
+  box-shadow: var(--shadow-focus-success);
+}
+
+/* Dark theme loading states */
+[data-theme="dark"] .loading-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-bg-secondary) 25%,
+    var(--color-bg-tertiary) 50%,
+    var(--color-bg-secondary) 75%
+  );
+  background-size: 200% 100%;
+  animation: loading-shimmer 1.5s infinite;
+}
+
+@keyframes loading-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Dark theme error states */
+[data-theme="dark"] .error-message {
+  color: var(--color-error);
+  background: var(--color-error-light);
+  border: 1px solid var(--color-error);
+}
+
+[data-theme="dark"] .success-message {
+  color: var(--color-success);
+  background: var(--color-success-light);
+  border: 1px solid var(--color-success);
+}
+
+[data-theme="dark"] .warning-message {
+  color: var(--color-warning);
+  background: var(--color-warning-light);
+  border: 1px solid var(--color-warning);
+}
+
+/* Dark theme reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="dark"] .loading-skeleton {
+    animation: none;
+    background: var(--color-bg-tertiary);
+  }
+}

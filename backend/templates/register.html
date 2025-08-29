@@ -1,0 +1,99 @@
+{{template "base.html" .}}
+
+{{define "title"}}Register - Govnogit{{end}}
+
+{{define "content"}}
+<div class="auth-container">
+    <div class="auth-card" role="region" aria-labelledby="register-heading">
+        <h1 id="register-heading" class="auth-title">Create Account</h1>
+        <p class="auth-subtitle">Join Govnogit today</p>
+        
+        <form class="auth-form" action="/register" method="post" aria-labelledby="register-heading" novalidate>
+            <div class="form-group">
+                <label for="username" class="form-label">
+                    Username
+                    <span class="required-indicator" aria-hidden="true">*</span>
+                </label>
+                <input type="text" id="username" name="username" class="form-input" required 
+                       placeholder="Choose a username" value="{{.Username}}"
+                       pattern="[a-zA-Z0-9._-]+" 
+                       aria-required="true" aria-describedby="username-help"
+                       autocomplete="username" autocapitalize="none">
+                <div id="username-help" class="form-help sr-only">
+                    Choose a unique username using letters, numbers, dots, hyphens, and underscores
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="email" class="form-label">
+                    Email Address
+                    <span class="required-indicator" aria-hidden="true">*</span>
+                </label>
+                <input type="email" id="email" name="email" class="form-input" required 
+                       placeholder="Enter your email" value="{{.Email}}"
+                       aria-required="true" aria-describedby="email-help"
+                       autocomplete="email">
+                <div id="email-help" class="form-help sr-only">
+                    Enter a valid email address for account verification and notifications
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="password" class="form-label">
+                    Password
+                    <span class="required-indicator" aria-hidden="true">*</span>
+                </label>
+                <input type="password" id="password" name="password" class="form-input" required 
+                       placeholder="Choose a password" minlength="6"
+                       aria-required="true" aria-describedby="password-help"
+                       autocomplete="new-password">
+                <div id="password-help" class="form-help sr-only">
+                    Choose a secure password with at least 6 characters
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="confirm_password" class="form-label">
+                    Confirm Password
+                    <span class="required-indicator" aria-hidden="true">*</span>
+                </label>
+                <input type="password" id="confirm_password" name="confirm_password" class="form-input" required 
+                       placeholder="Confirm your password" minlength="6"
+                       aria-required="true" aria-describedby="confirm-password-help"
+                       autocomplete="new-password">
+                <div id="confirm-password-help" class="form-help sr-only">
+                    Re-enter your password to confirm it matches
+                </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary" aria-describedby="create-account-help">
+                Create Account
+            </button>
+            <div id="create-account-help" class="form-help sr-only">
+                Click to create your new Govnogit account
+            </div>
+        </form>
+        
+        <div class="auth-footer" role="complementary" aria-label="Alternative actions">
+            <p>Already have an account? 
+               <a href="/login" aria-label="Sign in to your existing Govnogit account">Sign in</a>
+            </p>
+        </div>
+    </div>
+</div>
+{{end}}
+
+{{define "scripts"}}
+<script>
+document.getElementById('confirm_password').addEventListener('input', function() {
+    const password = document.getElementById('password').value;
+    const confirmPassword = this.value;
+    
+    if (password !== confirmPassword) {
+        this.setCustomValidity('Passwords do not match');
+    } else {
+        this.setCustomValidity('');
+    }
+});
+</script>
+{{end}}
