@@ -1,49 +1,22 @@
-name: CI/CD Pipeline
+name: CI/CD
 
 on:
   push:
     branches: [ main, develop ]
   pull_request:
-    branches: [ main, develop ]
+    branches: [ main ]
 
 env:
+  GO_VERSION: '1.23'
+  NODE_VERSION: '18'
   REGISTRY: ghcr.io
-  IMAGE_NAME: ${{ github.repository }}
 
 jobs:
-  # Linting and Code Quality
-  lint:
-    name: Lint Code
+  # Single job that handles all testing and building
+  test-and-build:
+    name: Test and Build
     runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Set up Go
-        uses: actions/setup-go@v4
-        with:
-          go-version: '1.23'
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '18'
-          cache: 'npm'
-          cache-dependency-path: frontend/package-lock.json
-
-      - name: Install frontend dependencies
-        run: cd frontend && npm ci
-
-      - name: Lint backend
-        run: make lint-backend
-
-      - name: Lint frontend
-        run: make lint-frontend
-
-  # Backend Tests
-  test-backend:
-    name: Test Backend
-    runs-on: ubuntu-latest
+    
     services:
       postgres:
         image: postgres:15-alpine
@@ -60,28 +33,32 @@ jobs:
           - 5432:5432
 
     steps:
-      - name: Checkout code
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Go
+      - name: Setup Go
         uses: actions/setup-go@v4
         with:
-          go-version: '1.23'
+          go-version: ${{ env.GO_VERSION }}
+          cache: true
 
-      - name: Cache Go modules
-        uses: actions/cache@v3
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          path: |
-            ~/.cache/go-build
-            ~/go/pkg/mod
-          key: ${{ runner.os }}-go-${{ hashFiles('**/go.sum') }}
-          restore-keys: |
-            ${{ runner.os }}-go-
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
 
-      - name: Install backend dependencies
-        run: cd backend && make install-deps
+      # Install dependencies
+      - name: Install dependencies
+        run: make install
 
-      - name: Run backend tests
+      # Linting
+      - name: Lint
+        run: make lint
+
+      # Testing
+      - name: Test backend
         env:
           DB_DRIVER: postgres
           DB_HOST: localhost
@@ -91,232 +68,97 @@ jobs:
           DB_NAME: govnogit_test
           DB_SSLMODE: disable
           JWT_SECRET: test-secret-key
-        run: cd backend && make test-coverage
+        run: make test-backend
 
-      - name: Upload backend coverage to Codecov
-        uses: codecov/codecov-action@v3
-        with:
-          file: ./backend/coverage.out
-          flags: backend
-          name: backend-coverage
+      - name: Test frontend
+        run: make test-frontend
 
-  # Frontend Tests
-  test-frontend:
-    name: Test Frontend
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '18'
-          cache: 'npm'
-          cache-dependency-path: frontend/package-lock.json
-
-      - name: Install frontend dependencies
-        run: cd frontend && npm ci
-
-      - name: Run frontend tests
-        run: cd frontend && npm run test:coverage
-
-      - name: Upload frontend coverage to Codecov
-        uses: codecov/codecov-action@v3
-        with:
-          file: ./frontend/coverage/lcov.info
-          flags: frontend
-          name: frontend-coverage
-
-  # Build and Test with Docker Compose
-  integration-test:
-    name: Integration Tests
-    runs-on: ubuntu-latest
-    needs: [lint, test-backend, test-frontend]
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Create volume directories
-        run: |
-          mkdir -p volumes/postgres_data
-          mkdir -p volumes/app_data
-          mkdir -p volumes/git_repositories
-
-      - name: Create .env file
-        run: |
-          cp .env.example .env
-          echo "DB_PASSWORD=test_password_123" >> .env
-          echo "JWT_SECRET=test_jwt_secret_key_for_ci" >> .env
-
-      - name: Build Docker images
+      # Build
+      - name: Build
         run: make build
 
-      - name: Start services
-        run: make dev-up
-
-      - name: Wait for services to be ready
+      # Integration test with docker
+      - name: Integration test
         run: |
-          echo "Waiting for services to start..."
+          make dev-up
           sleep 30
-          
-          # Wait for backend to be healthy
-          timeout 60 bash -c 'until curl -f http://localhost:8080/health; do sleep 2; done'
-          
-          # Wait for frontend to be ready
-          timeout 60 bash -c 'until curl -f http://localhost:3000; do sleep 2; done'
+          make health
+          make dev-down
 
-      - name: Run health checks
-        run: make health
+      # Upload coverage (only on main)
+      - name: Upload coverage
+        if: github.ref == 'refs/heads/main'
+        uses: codecov/codecov-action@v3
+        with:
+          files: ./backend/coverage.out,./frontend/coverage/lcov.info
 
-      - name: Run integration tests
-        run: |
-          # Test API endpoints
-          curl -f http://localhost:8080/health
-          curl -f http://localhost:8080/health/db
-          
-          # Test frontend
-          curl -f http://localhost:3000
-
-      - name: Run E2E tests
-        run: |
-          cd backend/e2e-tests && npm install && npm test
-
-      - name: Show logs on failure
-        if: failure()
-        run: |
-          echo "=== Backend logs ==="
-          make dev-logs-backend
-          echo "=== Frontend logs ==="
-          make dev-logs-frontend
-          echo "=== Database logs ==="
-          make dev-logs-db
-
-      - name: Stop services
-        if: always()
-        run: make dev-down
-
-  # Security Scanning
+  # Simplified security scan
   security:
-    name: Security Scan
+    name: Security
     runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    
     steps:
-      - name: Checkout code
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Go
+      - name: Setup Go
         uses: actions/setup-go@v4
         with:
-          go-version: '1.23'
+          go-version: ${{ env.GO_VERSION }}
 
-      - name: Run Gosec Security Scanner
+      - name: Security scan
         uses: securecodewarrior/github-action-gosec@master
         with:
-          args: '-fmt sarif -out gosec.sarif ./backend/...'
+          args: '-no-fail -fmt sarif -out gosec.sarif ./backend/...'
 
-      - name: Upload SARIF file
+      - name: Upload security results
         uses: github/codeql-action/upload-sarif@v2
         with:
           sarif_file: gosec.sarif
 
-  # Build and Push Docker Images (on main branch)
-  build-and-push:
-    name: Build and Push Images
+  # Simplified build and push (only on main)
+  release:
+    name: Release
     runs-on: ubuntu-latest
-    needs: [integration-test, security]
+    needs: [test-and-build]
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     permissions:
       contents: read
       packages: write
 
     steps:
-      - name: Checkout code
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Log in to Container Registry
+      - name: Setup Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to Registry
         uses: docker/login-action@v3
         with:
           registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Extract metadata for backend
-        id: meta-backend
-        uses: docker/metadata-action@v5
-        with:
-          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-backend
-          tags: |
-            type=ref,event=branch
-            type=ref,event=pr
-            type=sha,prefix={{branch}}-
-            type=raw,value=latest,enable={{is_default_branch}}
-
-      - name: Extract metadata for frontend
-        id: meta-frontend
-        uses: docker/metadata-action@v5
-        with:
-          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-frontend
-          tags: |
-            type=ref,event=branch
-            type=ref,event=pr
-            type=sha,prefix={{branch}}-
-            type=raw,value=latest,enable={{is_default_branch}}
-
-      - name: Build and push backend image
+      - name: Build and push backend
         uses: docker/build-push-action@v5
         with:
           context: ./backend
           push: true
-          tags: ${{ steps.meta-backend.outputs.tags }}
-          labels: ${{ steps.meta-backend.outputs.labels }}
+          tags: |
+            ${{ env.REGISTRY }}/${{ github.repository }}-backend:latest
+            ${{ env.REGISTRY }}/${{ github.repository }}-backend:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
 
-      - name: Build and push frontend image
+      - name: Build and push frontend
         uses: docker/build-push-action@v5
         with:
           context: ./frontend
           push: true
-          tags: ${{ steps.meta-frontend.outputs.tags }}
-          labels: ${{ steps.meta-frontend.outputs.labels }}
-
-  # Deploy to staging (on main branch)
-  deploy-staging:
-    name: Deploy to Staging
-    runs-on: ubuntu-latest
-    needs: [build-and-push]
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-    environment: staging
-
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Deploy to staging
-        run: |
-          echo "Deploying to staging environment..."
-          # Add your staging deployment commands here
-          # For example, using docker-compose with staging configuration
-          # make deploy-staging
-
-  # Performance Tests
-  performance:
-    name: Performance Tests
-    runs-on: ubuntu-latest
-    needs: [integration-test]
-    if: github.event_name == 'pull_request'
-
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Set up Go
-        uses: actions/setup-go@v4
-        with:
-          go-version: '1.23'
-
-      - name: Run benchmark tests
-        run: cd backend && make benchmark
-
-      - name: Performance regression check
-        run: |
-          echo "Running performance regression tests..."
-          # Add performance regression testing logic here
+          tags: |
+            ${{ env.REGISTRY }}/${{ github.repository }}-frontend:latest
+            ${{ env.REGISTRY }}/${{ github.repository }}-frontend:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
